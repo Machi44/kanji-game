@@ -44,6 +44,7 @@ mark{background:rgba(154,168,255,.3);color:inherit;border-radius:4px;padding:0 2
 @keyframes fl{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(70px,50vh) rotate(260deg)}100%{transform:translate(-30px,110vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.pt{display:none}}
 .wt{font-size:1.2rem;font-weight:700;color:var(--ac);text-align:center;margin:12px 0 0}
+textarea{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:8px;font:inherit;font-size:.8rem;color:inherit;word-break:break-all}
 .back{background:none;border:0;color:var(--mu);padding:4px 0;min-height:0}
 </style></head><body><div id="app"></div>
 <script>
@@ -126,13 +127,18 @@ let LS=[],LN=10;
 const grp=ws=>Object.keys(D).map(l=>[l,ws.filter(w=>w.lv==l)]);
 const tl=l=>{const k=LS.indexOf(l);k<0?LS.push(l):LS.splice(k,1);draw()};
 const rl=id=>{S.list.splice(S.list.indexOf(id),1);save();draw()};
+let SC='',SM='';
+function sg(){try{SC='KJ1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));SM=''}catch(e){SM='Impossible de générer le code.'}draw()}
+function sk(){const e=$('sc');if(!e)return;e.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}SM=ok?'Code copié.':'Sélectionne le code et copie-le (Ctrl+C ou appui long).';draw()}
+function sr(){const v=($('ri').value||'').trim();try{if(!v.startsWith('KJ1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!o||typeof o!='object'||typeof o.xp!='number')throw 0;S=Object.assign({xp:0,combo:0,fr:0,pd:0,last:null,done:{},st:{},list:[],syn:{},lv:'N5',th:0,wl:1,ds:0,pf:0,mx:0},o);save();SM='Progression restaurée.';V='home';draw()}catch(e){SM='Code invalide : vérifie que tu as copié le code en entier.';draw()}}
+function sv(){return`${back}<h2>Sauvegarde</h2><p class=prog>Génère un code, puis colle-le sur un autre appareil ou un autre site pour retrouver ta progression.</p><div class=row><button onclick="sg()">Générer mon code</button></div>${SC?`<textarea id=sc readonly rows=4>${SC}</textarea><div class=row><button onclick="sk()">Copier le code</button></div>`:''}<h2>Restauration</h2><p class=prog>Colle un code ici. Attention : il remplace la progression actuelle de cet appareil.</p><textarea id=ri rows=4 placeholder="KJ1:..."></textarea><div class=row><button class=main onclick="sr()">Restaurer</button></div>${SM?`<p class=res>${SM}</p>`:''}`}
 let V=S.wl?'home':'wc',Q=null,WI=0;
 const back=`<button class=back onclick="V='home';draw()">← Retour</button>`;
 function stats(){const[L,x,n]=lvl();return`<div class=stats><div><b>Niv. ${L}</b> <small>${title(L)}</small><div class=bar><i style="width:${x/n*100}%"></i></div><small>${x}/${n} XP</small></div><div><b>×${mult().toFixed(2)}</b><br><small>combo ${S.combo}</small></div><div><b>${S.fr}/2</b><br><small>gels</small></div></div>`}
 function home(){const done=S.done[S.lv]===dayn(),mc=Object.values(S.st).filter(s=>s.m).length;
 return`<h1>漢字 · une série par jour</h1>${stats()}<h2>Niveau JLPT</h2><div class=chips>${Object.keys(D).map(l=>`<button class="chip ${l==S.lv?'on':''}" onclick="S.lv='${l}';save();draw()">${l}${lb(l)}</button>`).join('')}</div><p class=prog>${dt()}</p>
 <div class=row><button class=main ${done?'disabled':''} onclick="start('daily')">${done?'Série du jour terminée ✓':'Série du jour · '+S.lv}</button></div>
-<div class=row><button onclick="start('mix')">Mélange · 20 mots, tous niveaux</button></div><div class=row><button onclick="start('read')">Mode lecture · ${S.lv}</button></div><div class=row><button onclick="V='list';draw()">Ma liste (${S.list.length})</button><button onclick="V='gal';draw()">Galerie (${mc})</button></div><div class=row><button onclick="V='th';draw()">Thèmes</button><button onclick="V='bd';draw()">Badges (${bn()})</button></div><div class=row><button onclick="V='wc';WI=0;draw()">Règles du jeu</button></div>`}
+<div class=row><button onclick="start('mix')">Mélange · 20 mots, tous niveaux</button></div><div class=row><button onclick="start('read')">Mode lecture · ${S.lv}</button></div><div class=row><button onclick="V='list';draw()">Ma liste (${S.list.length})</button><button onclick="V='gal';draw()">Galerie (${mc})</button></div><div class=row><button onclick="V='th';draw()">Thèmes</button><button onclick="V='bd';draw()">Badges (${bn()})</button></div><div class=row><button onclick="V='wc';WI=0;draw()">Règles du jeu</button><button onclick="SC='';SM='';V='sv';draw()">Sauvegarde</button></div>`}
 function start(mode){let pool,tx='',tr='';if(mode=='read'){const e=RT[S.lv][Math.random()*RT[S.lv].length|0];tx=e[0];tr=e[1];pool=[...tx.matchAll(RX)].map(x=>({id:'t'+x[1],lv:S.lv,k:x[1],r:[x[2]],m:x[3].split(',')}))}else pool=mode=='daily'?wordsOf(S.lv):mode=='mix'?ALL:S.list.map(i=>byId[i]).filter(w=>w&&(!LS.length||LS.includes(w.lv)));if(!pool.length)return;Q={mode,tx,tr,dn:[],snap:JSON.stringify(S),ws:mode=='read'?pool:shuffle(pick(pool,mode=='mix'?20:mode=='list'?LN:10)),i:0,cont:mode=='mix'?4:2,xp:0,perf:0,help:false,helpM:false,cur:null,notes:[]};V='play';draw()}
 function play(){const w=Q.ws[Q.i];if(Q.cur)return fb(w);
 return`${stats()}<div class=prog>Mot ${Q.i+1}/${Q.ws.length} · contestations ${Q.cont}/${Q.mode=='mix'?4:2}</div>${qb()}<div class=card>${Q.tx?`<p class=txt>${rt()}</p>`:''}<div class=kj>${w.k}</div><span class=lv>${w.lv}</span>
@@ -170,7 +176,7 @@ function sum(){return`${stats()}<div class=card><h2>${Q.mode=='read'?'Texte term
 function list(){const ws=S.list.map(i=>byId[i]).filter(Boolean),sel=LS.length?ws.filter(w=>LS.includes(w.lv)).length:ws.length;
 return back+'<h2>Ma liste ('+ws.length+')</h2>'+(ws.length?`<div class=chips>${Object.keys(D).map(l=>`<button class="chip ${LS.includes(l)?'on':''}" onclick="tl('${l}')">${l}<small>${ws.filter(w=>w.lv==l).length}</small></button>`).join('')}</div><p class=prog>${LS.length?'Niveaux choisis : '+LS.join(', '):'Aucun niveau coché : tous les niveaux sont inclus'}</p><div class=row><button onclick="LN=LN==10?20:10;draw()">Série de ${LN} mots</button><button class=main ${sel?'':'disabled'} onclick="start('list')">S’entraîner (${sel})</button></div><p><small>XP réduit, sans combo ni maîtrise.</small></p>`+grp(ws).filter(g=>g[1].length).map(g=>`<h2>${g[0]} · ${g[1].length}</h2>`+g[1].map(w=>`<div class=li><span>${w.k}</span><span><small>${w.r[0]} · ${w.m[0]}</small></span><button onclick="rl('${w.id}')">Retirer</button></div>`).join('')).join(''):'<p><small>Vide pour l’instant. Ajoute des mots avec ☆ après une réponse.</small></p>')}
 function gal(){const m=ALL.filter(w=>(S.st[w.id]||{}).m);return back+'<h2>Galerie des mots maîtrisés</h2>'+Object.keys(D).map(l=>{const q=lp(l),a=m.filter(w=>w.lv==l);return`<h2>${l} · ${q.m} / ${q.n} maîtrisés</h2>`+(a.length?`<div class=grid>${a.map(w=>`<div>${w.k}<small>${w.r[0]}</small></div>`).join('')}</div>`:'<p><small>Aucun mot pour l’instant.</small></p>')}).join('')}
-function draw(){$('app').innerHTML={home,play,sum,list,gal,th,bd,wc}[V]();ap();const e=$('rd');if(e)e.focus()}
+function draw(){$('app').innerHTML={home,play,sum,list,gal,th,bd,wc,sv}[V]();ap();const e=$('rd');if(e)e.focus()}
 draw();
 </script></body></html>
 
