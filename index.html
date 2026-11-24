@@ -40,7 +40,7 @@ input{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:1
 .li span:first-child{font:600 1.5rem "Shippori Mincho",serif}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .grid div{background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:10px 4px;text-align:center;font:600 1.4rem "Shippori Mincho",serif}.grid small{display:block;font-family:inherit;font-weight:400}
-.pb{height:5px;background:var(--tk);border-radius:3px;margin-top:4px;overflow:hidden}.pb i{display:block;height:100%}
+.pb{height:5px;background:var(--tk);border-radius:3px;margin-top:4px;overflow:hidden}.pb.d{position:relative}.pb.d i{position:absolute;left:0;top:0;height:100%}.pb i{display:block;height:100%}
 .chip small{display:block;font-size:.75rem}
 mark{background:rgba(154,168,255,.3);color:inherit;border-radius:4px;padding:0 2px}
 .txt{font-size:1.15rem;line-height:1.9;margin:0 0 8px}
@@ -171,9 +171,11 @@ function deco(t){let d=document.getElementById('dc');if(!t.deco){if(d)d.remove()
 const TT=['Inconnu au bataillon des kanjis','Je reconnais le kanji de la montagne','Touriste qui dit « sumimasen » à tout','Élève de CP','Ce n’est pas un trait de trop, c’est un style','J’ai arrêté de confondre 日 et 目','Je lis les menus de ramen (à peu près)','Je lis le journal, enfin la page météo','Les furigana ? Pour les autres','Je corrige les sous-titres','Maître des kanjis','Le dictionnaire me consulte','Un natif m’a demandé comment ça se lit','Dieu des kanjis','Les kanjis ? C’est moi qui les ai créés','Même l’empereur me demande conseil'];
 const TL=[1,2,3,4,6,8,10,13,16,19,23,27,31,36,41,50];
 const title=L=>TT[TL.filter(x=>x<=L).length-1];
-function lp(l){const ws=wordsOf(l),g=w=>S.st[w.id]||{},m=ws.filter(w=>g(w).m).length;return{m,n:ws.length,p:m/ws.length,seen:ws.filter(w=>g(w).seen&&!g(w).m).length}}
+const vu=t=>!!t&&!!(t.vu||t.m||(t.seen||0)>(t.ko||0));
+function lp(l){const ws=wordsOf(l),g=w=>S.st[w.id]||{},m=ws.filter(w=>g(w).m).length,v=ws.filter(w=>vu(g(w))).length;return{m,n:ws.length,p:m/ws.length,v,pv:v/ws.length,seen:v-m}}
+const bar2=(q,mn)=>`<div class="pb d"><i style="width:${q.pv*100}%;background:${col(q.p)};opacity:.3"></i><i style="width:${Math.max(mn,q.p*100)}%;background:${col(q.p)}"></i></div>`;
 const col=p=>{const h=(TH[S.th]||TH[0]).h;return`hsl(${h[0]+(h[1]-h[0])*p},70%,55%)`};
-const lb=l=>{const q=lp(l);return`<small>${Math.round(q.p*100)} %</small><div class=pb><i style="width:${Math.max(6,q.p*100)}%;background:${col(q.p)}"></i></div>`};
+const lb=l=>{const q=lp(l);return`<small>${Math.round(q.p*100)} %</small>${bar2(q,6)}`};
 const dt=()=>{const q=lp(S.lv);return q.m+' maîtrisés · '+q.seen+' en cours · '+(q.n-q.m-q.seen)+' inconnus'};
 const BD=[['Première série du jour',()=>S.ds>=1],['7 séries du jour',()=>S.ds>=7],['Série parfaite (10/10)',()=>S.pf>=1],['Combo ×1,5',()=>S.mx>=10],['Combo ×2',()=>S.mx>=20],['10 mots maîtrisés',()=>ALL.filter(w=>(S.st[w.id]||{}).m).length>=10],['Un mot N2 maîtrisé',()=>ALL.some(w=>w.lv=='N2'&&(S.st[w.id]||{}).m)],['Un mot N1 maîtrisé',()=>ALL.some(w=>w.lv=='N1'&&(S.st[w.id]||{}).m)],['Un niveau à 100 %',()=>Object.keys(D).some(l=>lp(l).p==1)]];
 const bn=()=>BD.filter(b=>b[1]()).length;
@@ -218,7 +220,7 @@ const back=`<button class=back onclick="V='home';draw()">← Retour</button>`;
 const backP=`<button class=back onclick="V='pr';draw()">← Mon profil</button>`;
 function pr(){const mc=Object.values(S.st).filter(x=>x.m).length;return`${back}<h2>Mon profil</h2>${stats()}<div class=row><button onclick="V='gal';draw()">Galerie (${mc})</button><button onclick="V='sta';draw()">Statistiques</button></div><div class=row><button onclick="V='th';draw()">Thèmes</button><button onclick="V='bd';draw()">Badges (${bn()})</button></div><div class=row><button onclick="SC='';SM='';V='sv';draw()">Sauvegarde</button></div><div class=row><button onclick="S.fx=S.fx===0?1:0;save();draw()">Animations de célébration : ${S.fx===0?'désactivées':'activées'}</button></div>`}
 function sta(){const T=Object.values(S.st),L=lvl()[0],r=(a,b)=>`<div class=tg><span>${a}</span><b>${b}</b></div>`,miss=ALL.map(w=>[w,(S.st[w.id]||{}).ko||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
-return`${backP}<h2>Statistiques</h2><div class=card>${r('Niveau',L+' · '+title(L))}${r('XP total',S.xp)}${r('Séries du jour terminées',S.ds)}${r('Séries parfaites',S.pf)}${r('Meilleur combo',S.mx+' mots')}${r('Combo actuel',S.combo+' mots')}${r('Mots vus',T.filter(x=>x.seen).length)}${r('Mots maîtrisés',T.filter(x=>x.m).length)}</div><h2>Progression par niveau</h2><div class=card>${Object.keys(D).map(l=>{const q=lp(l);return`<div class=tg><span>${l}</span><span>${q.m} / ${q.n} maîtrisés</span></div><div class=pb><i style="width:${Math.max(3,q.p*100)}%;background:${col(q.p)}"></i></div>`}).join('')}</div><h2>Mots les plus ratés</h2><div class=card>${miss.length?miss.map(x=>`<div class=tg><span>${x[0].k} <small>${x[0].r[0]} · ${x[0].m[0]}</small></span><b>${x[1]} ×</b></div>`).join(''):'<small>Rien pour l’instant. Les erreurs sont comptées dans les séries du jour, à partir de maintenant.</small>'}</div>`}
+return`${backP}<h2>Statistiques</h2><div class=card>${r('Niveau',L+' · '+title(L))}${r('XP total',S.xp)}${r('Séries du jour terminées',S.ds)}${r('Séries parfaites',S.pf)}${r('Meilleur combo',S.mx+' mots')}${r('Combo actuel',S.combo+' mots')}${r('Mots vus (réussis au moins une fois)',T.filter(vu).length)}${r('Mots maîtrisés',T.filter(x=>x.m).length)}</div><h2>Progression par niveau</h2><div class=card>${Object.keys(D).map(l=>{const q=lp(l);return`<div class=tg><span>${l}</span><span>${q.m} maîtrisés · ${q.v} vus / ${q.n}</span></div>${bar2(q,3)}`}).join('')}</div><p class=prog>Barre claire : mots réussis au moins une fois en série du jour. Barre pleine : mots maîtrisés.</p><h2>Mots les plus ratés</h2><div class=card>${miss.length?miss.map(x=>`<div class=tg><span>${x[0].k} <small>${x[0].r[0]} · ${x[0].m[0]}</small></span><b>${x[1]} ×</b></div>`).join(''):'<small>Rien pour l’instant. Les erreurs sont comptées dans les séries du jour, à partir de maintenant.</small>'}</div>`}
 let LX=null,LC=null;
 function stats(){const[L,x,n]=lvl(),w=x/n*100,o=LX==null||LX>w?(LX==null?w:0):LX,pl=LC!=null&&LC!==S.combo&&S.combo>0;return`<div class=stats><div><b>Niv. ${L}</b> <small>${title(L)}</small><div class=bar><i id=xb data-w="${w.toFixed(2)}" data-c="${S.combo}" style="width:${o}%"></i></div><small>${x}/${n} XP</small></div><div><b class="${pl?'pulse':''}">×${mult().toFixed(2)}</b><br><small>combo ${S.combo}${S.combo>=10?' 🔥':''}</small></div><div><b>${S.fr}/2</b><br><small>gels</small></div></div>`}
 function home(){const done=S.done[S.lv]===dayn(),mc=Object.values(S.st).filter(s=>s.m).length;
@@ -238,7 +240,7 @@ function play(){if(Q.mode=='cloze')return clz();const w=Q.ws[Q.i];if(Q.cur)retur
 return`${stats()}<div class=prog>Mot ${Q.i+1}/${Q.ws.length} · contestations ${Q.cont}/${Q.cmax}</div>${qb()}<div class="card${(Q.gd||[])[Q.i]?' gold':''}">${(Q.gd||[])[Q.i]?'<div class=gl>✨ Mot rare · XP ×2</div>':''}${Q.tx?`<p class=txt>${rt()}</p>`:''}<div class=kj>${w.k}</div><span class=lv>${w.lv}</span>
 <input id=rd placeholder="Lecture en hiragana" autocomplete=off autocapitalize=off lang=ja onkeydown="if(event.key=='Enter')$('mn').focus()">
 <div id=ch class=chs></div>
-<input id=mn placeholder="Signification en français" autocomplete=off onkeydown="if(event.key=='Enter')sub()">
+<input id=mn placeholder="Signification en français" autocomplete=off autocapitalize=off autocorrect=off spellcheck=false onkeydown="if(event.key=='Enter')sub()">
 <div id=cm class=chs></div>
 <div class=row><button onclick=hp()>Je ne sais pas la lecture</button><button onclick=hm()>Je ne sais pas le sens</button></div><div class=row><button class=main onclick=sub()>Valider</button></div></div>`}
 function hp(){const w=Q.ws[Q.i];Q.help=true;$('ch').innerHTML=choices(w).map(c=>`<button onclick="$('rd').value='${c}'">${c}</button>`).join('')}
@@ -262,6 +264,7 @@ S.h.push(c.r&&mm==2?1:0);if(S.h.length>20)S.h.shift();
 const bo=chalHit(w,{perf,rd:c.r&&!c.help,rv:wr&&perf});if(bo){p+=bo;Q.notes.push('Défi du jour accompli : +'+bo+' XP');fq({t:'chal',b:bo})}
 if(d){if(perf){S.combo=Math.min(20,S.combo+1);S.mx=Math.max(S.mx,S.combo)}else if(!c.r||mm==0){if(S.fr>0){S.fr--;Q.notes.push('Un gel a protégé ton combo.')}else S.combo=0}}
 const s=d?(S.st[w.id]||(S.st[w.id]={ok:0,seen:0,rev:false,m:false})):{};if(d)s.seen++;
+if(d&&c.r&&mm==2)s.vu=1;
 const wm=s.m;
 if(perf){s.ok++;s.rev=false;delete s.ld;if(s.ok>=3)s.m=true}else{s.ok=0;s.rev=true;if(!c.r||mm==0){s.ko=(s.ko||0)+1;s.ld=dayn()}}
 if(d&&!wm&&s.m){s.mt=dayn();fq({t:'mast',k:w.k})}
@@ -328,7 +331,7 @@ for(let j=FQ.length-1;j>=0;j--)if(FQ[j].t=='mast')toast(FQ.splice(j,1)[0]);
 if(FQ.length&&!$('ov')){shw(FQ.shift());return}
 if(!FQ.length&&!$('ov')&&V=='sum'&&Q&&Q.perf&&Q.perf==Q.ws.length&&!Q.fxd&&Q.mode!='read'&&Q.mode!='cloze'){Q.fxd=1;if(!nofx())burst()}}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('ov'))ovx()});
-function draw(){$('app').innerHTML={home,play,sum,list,gal,th,bd,wc,sv,pr,sta,txm,mxs,dcs}[V]();ap();const e=$('rd');if(e)e.focus();post()}
+function draw(){$('app').innerHTML={home,play,sum,list,gal,th,bd,wc,sv,pr,sta,txm,mxs,dcs}[V]();document.querySelectorAll('input,textarea').forEach(e=>{e.setAttribute('autocapitalize','off');e.setAttribute('autocorrect','off');e.setAttribute('spellcheck','false')});ap();const e=$('rd');if(e)e.focus();post()}
 draw();
 </script></body></html>
 
