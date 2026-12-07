@@ -105,6 +105,111 @@ button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
 @media (prefers-reduced-motion:reduce){.kjs,.pulse,.stamp,.xpf,.gl,.big,.medal,.oc,.eng,#ov,.flash,.ts,.card.gold::after,.chk path,.grid div.gn{animation:none!important}.chk path{stroke-dashoffset:0}.bar i{transition:none}#fx{display:none}}
 body.nofx .kjs,body.nofx .pulse,body.nofx .stamp,body.nofx .xpf,body.nofx .gl,body.nofx .eng,body.nofx .card.gold::after,body.nofx .grid div.gn{animation:none!important}body.nofx .bar i{transition:none}body.nofx #fx{display:none}
 #bgl{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:0;pointer-events:none}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14121e;--tx:#efeaf8;--mu:#9d96bb;--ac:#9aa8ff;--ok:#6fdcb0;--wa:#ffc46b;--ko:#ff7f93;--ln:#3b3560;--glass:rgba(44,39,72,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% -10%,#3a2f6e 0,transparent 50%),radial-gradient(circle at 0 100%,#4a2540 0,transparent 45%),var(--bg);color:var(--tx);font:16px/1.5 "Zen Kaku Gothic New",system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.1rem;margin:4px 0 12px;color:var(--mu);font-weight:400}
+h2{font-size:1rem;margin:20px 0 8px}
+button,input{font:inherit;color:inherit}
+button{background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.main{background:var(--ac);color:var(--on,#14121e);border-color:var(--ac);font-weight:700}
+.main:disabled{background:var(--glass);color:var(--mu)}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+.chips{display:flex;gap:8px}.chip{flex:1;padding:10px 0}.chip.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;background:var(--glass);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+.bar{height:6px;background:var(--tk);border-radius:3px;margin:4px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+small,.prog{color:var(--mu);font-size:.8rem}
+.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-top:10px}
+.kj{font:600 clamp(3rem,16vw,5rem)/1.1 "Shippori Mincho","Hiragino Mincho ProN",serif;text-align:center;text-shadow:0 0 28px rgba(154,168,255,.55);margin:6px 0 10px;word-break:keep-all}
+.lv{display:block;text-align:center;color:var(--mu);font-size:.8rem;margin-bottom:12px}
+input{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:8px}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.chs:empty{display:none}
+.res{margin:6px 0}.res b{color:var(--ac)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li span:first-child{font:600 1.5rem "Shippori Mincho",serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.grid div{background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:10px 4px;text-align:center;font:600 1.4rem "Shippori Mincho",serif}.grid small{display:block;font-family:inherit;font-weight:400}
+.pb{height:5px;background:var(--tk);border-radius:3px;margin-top:4px;overflow:hidden}.pb.d{position:relative}.pb.d i{position:absolute;left:0;top:0;height:100%}.pb i{display:block;height:100%}
+.chip small{display:block;font-size:.75rem}
+mark{background:rgba(154,168,255,.3);color:inherit;border-radius:4px;padding:0 2px}
+.txt{font-size:1.15rem;line-height:1.9;margin:0 0 8px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.wd{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;margin:0 3px;vertical-align:middle}.wd small{font-size:.6rem;color:var(--ac)}.wk{cursor:pointer;border-bottom:2px dotted var(--ac);font-weight:700}.wk.on{background:rgba(154,168,255,.3);border-radius:4px}
+#dc{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}#app{position:relative;z-index:1}.dt{position:absolute;top:0;left:0;width:min(62vw,500px)}.db{position:absolute;bottom:0;right:0;width:min(88vw,680px)}
+.pt{position:absolute;top:-30px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffe3ee,#f4a3c0);opacity:.85;animation:fl linear infinite}
+@keyframes fl{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(70px,50vh) rotate(260deg)}100%{transform:translate(-30px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.pt{display:none}}
+.wt{font-size:1.2rem;font-weight:700;color:var(--ac);text-align:center;margin:12px 0 0}
+textarea{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:8px;font:inherit;font-size:.8rem;color:inherit;word-break:break-all}
+.cok{color:var(--ok);font-weight:700}.cko{color:var(--ko);font-weight:700;text-decoration:underline wavy}
+.sm{font-size:.82rem;padding:6px 10px;min-height:40px;white-space:nowrap;flex:none}
+button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.back{background:none;border:0;color:var(--mu);padding:4px 0;min-height:0}
+
+.bar i{transition:width .9s ease}
+.dts{display:flex;gap:3px;margin:6px 0 10px}.dts i{flex:1;height:7px;border-radius:3px;background:var(--ok)}.dts i.n{background:var(--ko)}
+.hs b.v{color:var(--ac)}.hs>small{display:block;margin-top:6px}
+.kjs{animation:kjs 1.1s ease-out}
+@keyframes kjs{0%{text-shadow:0 0 0 rgba(255,215,120,0)}35%{text-shadow:0 0 38px rgba(255,220,130,.95),0 0 12px rgba(255,255,255,.6)}100%{text-shadow:0 0 28px rgba(154,168,255,.55)}}
+.pulse{display:inline-block;animation:pls .7s ease-out}
+@keyframes pls{0%{transform:scale(1)}40%{transform:scale(1.4);color:var(--wa)}100%{transform:scale(1)}}
+.card.gold{border-color:#ffd36b;box-shadow:0 0 18px rgba(255,211,107,.35);position:relative;overflow:hidden}
+.card.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,230,160,.25) 50%,transparent 65%);transform:translateX(-100%);animation:shm 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes shm{to{transform:translateX(100%)}}
+.gl{color:#ffd36b;font-weight:700;text-align:center;font-size:.9rem;animation:gpop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes gpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.xpf{text-align:center;font-weight:700;color:var(--ok);margin:6px 0;animation:xpf 1.4s ease-out both}
+.xpf.g{color:#ffd36b}.xpf.st{animation:none}
+@keyframes xpf{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+.rvw{text-align:center;margin:2px 0 10px}.rvw small{display:block;margin-bottom:4px}
+.stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);border-radius:8px;padding:2px 12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);animation:stp 1.7s ease both}
+.stamp.st{animation:none}
+@keyframes stp{0%{opacity:0;transform:scale(2.2) rotate(-14deg);color:var(--ko);border-color:var(--ko)}22%{opacity:1;transform:scale(1) rotate(-6deg);color:var(--ko);border-color:var(--ko)}55%{transform:rotateX(0) rotate(-6deg);color:var(--ko);border-color:var(--ko)}75%{transform:rotateX(90deg) rotate(-6deg)}100%{transform:rotateX(0) rotate(-6deg);color:var(--ok);border-color:var(--ok)}}
+#ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,5,16,.72);padding:20px;animation:fi .25s both}
+@keyframes fi{from{opacity:0}}
+.oc{background:var(--bgc,#1b1830);color:var(--tx);border:1px solid var(--ac);border-radius:20px;padding:24px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(0,0,0,.45)}
+.oc.unf{transform-origin:top;animation:unf .7s ease both}
+@keyframes unf{0%{transform:scaleY(.05);opacity:0}100%{transform:scaleY(1);opacity:1}}
+.oc .ttl{font:600 1.5rem/1.35 "Shippori Mincho",serif;color:var(--ac);margin:10px 0 16px}
+.big{font:700 5rem/1 "Shippori Mincho",serif;color:var(--ac);animation:bigin .8s cubic-bezier(.2,1.4,.4,1) both;margin:6px 0 16px}
+@keyframes bigin{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:51;opacity:0;animation:fl2 .7s ease-out}
+@keyframes fl2{0%{opacity:.65}100%{opacity:0}}
+.medal{font-size:4rem;display:inline-block;animation:mdl 1.3s ease both;margin:4px 0 8px}
+@keyframes mdl{0%{transform:rotateY(0) scale(.3)}60%{transform:rotateY(720deg) scale(1.2)}100%{transform:rotateY(720deg) scale(1)}}
+.chk{width:64px;height:64px;margin:4px auto 8px;display:block}.chk path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .7s .25s ease forwards}.chk circle{fill:none;stroke:var(--ok);stroke-width:4}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ts{position:fixed;left:50%;bottom:24px;z-index:40;display:flex;align-items:center;gap:14px;background:var(--bgc,#1b1830);color:var(--tx);border:1px solid var(--ac);border-radius:16px;padding:10px 18px;transform:translateX(-50%);animation:tsa 2.9s ease both;pointer-events:none}
+@keyframes tsa{0%{opacity:0;transform:translate(-50%,20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.eng{display:inline-block;font:600 2.4rem/1 "Shippori Mincho",serif;color:var(--ac);animation:eng 1.2s ease both}
+@keyframes eng{0%{opacity:0;transform:scale(1.8);filter:blur(6px)}60%{opacity:1;transform:scale(.95);filter:blur(0)}100%{transform:scale(1);text-shadow:0 1px 0 rgba(255,255,255,.3),0 -1px 0 rgba(0,0,0,.55)}}
+.grid div{text-shadow:0 1px 0 rgba(255,255,255,.12),0 -1px 0 rgba(0,0,0,.35)}
+.grid div.gn{animation:eng 1.2s ease both;border-color:var(--ac)}
+.sel{border-color:var(--ac)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:45}
+.fp{position:absolute;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
+.fp.up{animation-name:rise}
+@keyframes rise{0%{opacity:0}15%{opacity:1}to{transform:translate(var(--dx),-112vh) rotate(var(--rot));opacity:0}}
+@media (prefers-reduced-motion:reduce){.kjs,.pulse,.stamp,.xpf,.gl,.big,.medal,.oc,.eng,#ov,.flash,.ts,.card.gold::after,.chk path,.grid div.gn{animation:none!important}.chk path{stroke-dashoffset:0}.bar i{transition:none}#fx{display:none}}
+body.nofx .kjs,body.nofx .pulse,body.nofx .stamp,body.nofx .xpf,body.nofx .gl,body.nofx .eng,body.nofx .card.gold::after,body.nofx .grid div.gn{animation:none!important}body.nofx .bar i{transition:none}body.nofx #fx{display:none}
+#bgl{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:0;pointer-events:none}
+.gq{font-size:1.25rem;text-align:center;margin:10px 0 16px;line-height:1.9}
+.jw{margin:0 2px;cursor:pointer;font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:1.35rem}
+.jw rt,.tl rt{visibility:hidden;font-size:.5em}.jw.on rt,.rdon .tl rt{visibility:visible}
+.az{min-height:58px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px dashed var(--ln);border-radius:12px}
+.bk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.tl{width:auto;flex:none;padding:8px 12px;font-size:1.05rem;border-radius:12px}.tl.u{opacity:.2;pointer-events:none}
+.az .tl{border-color:var(--ac)}
+.gj{font-size:1.1rem}
 </style></head><body><div id="bgl"></div><div id="app"></div>
 <script>
 const XPL={N5:5,N4:8,N3:12,N2:18,N1:25};
@@ -142,7 +247,7 @@ D.N1.push("偏る|かたよる|être partial,pencher,être déséquilibré","紛
 const wordsOf=l=>D[l].map(s=>{const[k,r,m]=s.split('|');return{id:k,lv:l,k,r:r.split(','),m:m.split(',')}});
 const ALL=Object.keys(D).flatMap(wordsOf),byId=Object.fromEntries(ALL.map(w=>[w.id,w]));
 let S;try{S=JSON.parse(localStorage.getItem('kj1'))}catch(e){}
-S=Object.assign({xp:0,combo:0,fr:0,pd:0,last:null,done:{},st:{},list:[],syn:{},lv:'N5',th:0,wl:0,ds:0,pf:0,mx:0,dc:null,h:[],fx:1},S||{});
+S=Object.assign({xp:0,combo:0,fr:0,pd:0,last:null,done:{},st:{},list:[],syn:{},lv:'N5',th:0,wl:0,ds:0,pf:0,mx:0,dc:null,h:[],fx:1,gt:'N5',gs:{},gl:[],gz:{}},S||{});
 const save=()=>{try{localStorage.setItem('kj1',JSON.stringify(S))}catch(e){}};
 const dayn=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 (()=>{const t=dayn();if(S.last!=null&&t-S.last>1){let m=t-S.last-1;while(m>0&&S.fr>0){S.fr--;m--}if(m>0)S.combo=0;S.last=t-1;save()}})();
@@ -189,7 +294,7 @@ const RT0={N5:'{毎日|まいにち|tous les jours,chaque jour}、{電車|でん
 function rt(){if(Q.mode=='cloze')return rc();let i=-1;return Q.tx.replace(RX,(_,k,r,m)=>{const j=++i;if(Q.dn[j])return`<span class=wd><small>${r}</small>${k}<small>${m.split(',')[0]}</small></span>`;return`<a class="wk${j==Q.i?' on':''}" onclick="pk(${j})">${k}</a>`})}
 function pk(j){if(Q.cur||Q.dn[j])return;Q.i=j;Q.help=false;Q.helpM=false;draw()}
 const qb=()=>`<button class=back onclick=qt()>${Q.cq?'Confirmer : XP et combo annulés':'✕ Quitter'}</button>`;
-function qt(){if(!Q.cq){Q.cq=1;draw();return}const l=S.list;S=JSON.parse(Q.snap);S.list=l;save();Q=null;V='home';draw()}
+function qt(){if(!Q.cq){Q.cq=1;draw();return}const l=S.list,g=S.gl;S=JSON.parse(Q.snap);S.list=l;if(g)S.gl=g;save();Q=null;V='home';draw()}
 const T0={N5:'Tous les jours, je vais à l’école en train. Je rencontre le professeur à la gare.',N4:'La semaine prochaine, il y a un examen, donc j’étudie tous les jours. Aujourd’hui, je me suis préparé(e) tôt.',N3:'Cette ville a un bon environnement et beaucoup d’événements culturels, alors je pense y vivre plus tard.',N2:'Grâce à la diffusion du nouveau système, le fardeau des citoyens s’allège peu à peu.',N1:'Les experts ont exprimé leur inquiétude face à la nouvelle politique et ont demandé un jugement prudent.'};
 const NT={N5:[['{新しい|あたらしい|nouveau,neuf}{図書館|としょかん|bibliothèque}は{大きい|おおきい|grand,gros}です。{休み|やすみ|congé,vacances,jour de repos}の日に{友だち|ともだち|ami,amie}と行きます。','La nouvelle bibliothèque est grande. Pendant mon jour de congé, j’y vais avec un ami.'],['{会社|かいしゃ|entreprise,société}は{駅|えき|gare}の近くにあります。{天気|てんき|temps,météo}がいい日は、{電車|でんしゃ|train}に乗らないで歩きます。','L’entreprise est près de la gare. Quand il fait beau, je marche au lieu de prendre le train.']],N4:[['{趣味|しゅみ|passe-temps,loisir,hobby}は{運動|うんどう|exercice,sport}です。{毎日|まいにち|tous les jours,chaque jour}{続ける|つづける|continuer,poursuivre}ことが{大切|たいせつ|important,essentiel}だと思います。','Mon passe-temps, c’est le sport. Je pense qu’il est important de continuer tous les jours.'],['{地震|じしん|tremblement de terre,séisme}のニュースを見て、{心配|しんぱい|inquiétude,souci}になりました。{説明|せつめい|explication,expliquer}を聞いて、少し安心しました。','En voyant les nouvelles du séisme, je me suis inquiété(e). En écoutant l’explication, je me suis un peu rassuré(e).']],N3:[['{技術|ぎじゅつ|technique,technologie}の{変化|へんか|changement,évolution}は速く、{情報|じょうほう|information,données}を正しく選ぶことが大切だ。','Les changements technologiques sont rapides, et il est important de bien choisir ses informations.'],['{地域|ちいき|région,quartier,localité}の{活動|かつどう|activité,action}に{参加|さんか|participation,participer}して、新しい友人ができた。','J’ai participé aux activités de ma région et je me suis fait de nouveaux amis.']],N2:[['{交渉|こうしょう|négociation,négocier}は長引いたが、双方が{範囲|はんい|étendue,portée,champ,limites}を決めて、問題の{解決|かいけつ|résolution,solution,résoudre}に向かった。','La négociation s’est éternisée, mais les deux parties ont défini le cadre et se sont orientées vers la résolution du problème.'],['{科学|かがく|science}の{発達|はったつ|développement,progrès,évolution}は、新しいサービスの{提供|ていきょう|offre,mise à disposition,fournir}を可能にした。','Le progrès de la science a rendu possible l’offre de nouveaux services.']],N1:[['{矛盾|むじゅん|contradiction,incohérence}した{発言|はつげん|déclaration,propos,intervention}に対して、記者は{根拠|こんきょ|fondement,preuve,justification}を示すよう求めた。','Face à des propos contradictoires, le journaliste a demandé qu’on présente des preuves.'],['{猶予|ゆうよ|délai,sursis,répit}が与えられたにもかかわらず、彼は{躊躇|ちゅうちょ|hésitation,hésiter}し、{憶測|おくそく|conjecture,supposition,spéculation}ばかりが広がった。','Même s’il a reçu un délai, il a hésité, et seules les spéculations se sont répandues.']]};
 const RT={};for(const l in RT0)RT[l]=[[RT0[l],T0[l]],...NT[l]];
@@ -201,7 +306,7 @@ RT.N1.push([`彼の{顕著|けんちょ|remarquable,marqué,notable}な成果は
 const CZ={"N5": [{"毎日": ["大きい", "食べる", "水"], "先生": ["天気", "水", "新しい"]}, {"図書館": ["飲む", "見る", "買う"], "休み": ["大きい", "食べる", "見る"]}, {"駅": ["毎日", "飲む", "天気"], "天気": ["飲む", "食べる", "大きい"]}, {"水": ["本", "駅", "学校"], "本": ["水", "犬", "雨"]}], "N4": [{"試験": ["景色", "洗う", "続ける"], "準備": ["景色", "病院", "意味"]}, {"運動": ["事故", "病院", "意味"], "大切": ["病院", "景色", "意味"]}, {"地震": ["景色", "習慣", "意味"], "説明": ["景色", "病院", "運動"]}, {"約束": ["景色", "地震", "事故"], "空港": ["地震", "事故", "習慣"]}], "N3": [{"環境": ["事故", "結果", "予定"], "将来": ["結果", "条件", "事故"]}, {"変化": ["関係", "条件", "理由"], "情報": ["経済", "文化", "将来"]}, {"活動": ["変化", "関係", "結果"], "参加": ["結果", "予定", "目的"]}, {"結果": ["政治", "文化", "意見"], "責任": ["文化", "地域", "参加"]}], "N2": [{"国民": ["現象", "傾向", "把握"], "負担": ["現象", "把握", "傾向"]}, {"交渉": ["傾向", "把握", "浸透"], "解決": ["傾向", "把握", "抵抗"]}, {"発達": ["傾向", "抵抗", "負担"], "提供": ["抵抗", "負担", "現象"]}, {"負担": ["現象", "把握", "浸透"], "拡大": ["浸透", "抵抗", "現象"]}], "N1": [{"政策": ["脆弱", "顕著", "辛抱"], "判断": ["脆弱", "顕著", "辛抱"]}, {"矛盾": ["脆弱", "顕著", "慣例"], "根拠": ["脆弱", "顕著", "辛抱"]}, {"躊躇": ["慣例", "概念", "趣旨"], "憶測": ["脆弱", "顕著", "辛抱"]}, {"懸念": ["脆弱", "顕著", "辛抱"], "妥協": ["顕著", "脆弱", "概念"]}]};
 function th(){const[L]=lvl();return backP+'<h2>Thèmes</h2>'+TH.map((t,i)=>`<div class=tg><span>${t.n}</span>${L>=t.L?`<button ${S.th==i?'disabled':''} onclick="S.th=${i};save();draw()">${S.th==i?'Actif':'Choisir'}</button>`:`<small>niveau ${t.L}</small>`}</div>`).join('')}
 function bd(){return backP+'<h2>Badges</h2>'+BD.map(b=>`<div class=tg><span>${b[0]}</span><span>${b[1]()?'✓':'🔒'}</span></div>`).join('')}
-const WS=[['Bienvenue','Chaque jour, une série de 10 mots en kanjis. Tu tapes la lecture en hiragana et le sens en français. Choisis ton niveau JLPT, de N5 à N1 : plus il est difficile, plus tu gagnes d’XP.'],['L’XP, le combo et les gels','Chaque mot réussi te rapporte de l’XP et fait monter ton niveau de joueur. Un mot parfait (lecture et sens justes, sans aide) augmente ton combo de 5 %, jusqu’à ×2. Une erreur le remet à zéro. Le combo continue d’un jour à l’autre si tu ne te trompes pas. Les gels (2 maximum) te protègent d’une erreur ou d’un jour manqué.'],['Les aides','« Je ne sais pas » propose 4 réponses, pour la lecture comme pour le sens, en échange d’un XP réduit. Un mot réussi avec de l’aide reviendra plus vite. Si ta réponse est juste mais refusée, tu peux la contester, 2 fois par série. Si elle est proche, elle est « presque » et donne la moitié des points.'],['Ma liste et la galerie','Ajoute un mot à ta liste avec ☆ pour t’entraîner dessus à volonté (peu d’XP). Un mot entre dans la galerie quand tu le réussis 3 fois de suite dans les séries du jour.'],['Les textes','De courts textes à lire (lecture et sens des mots surlignés, dans l’ordre que tu veux) ou à compléter, comme au JLPT, avec 4 propositions par trou. Ils rapportent de l’XP, mais n’ont aucun lien avec le combo ni les séries. Le bouton « Quitter » annule la série en cours, XP et combo compris.'],['Défi du jour et mots rares','Le bouton « Défi du jour » propose trois défis (facile, moyen, difficile) qui rapportent 25, 50 ou 75 XP bonus. Tu peux choisir à n’importe quel moment de la journée, mais le choix est définitif. De temps en temps, un mot rare doré apparaît : il vaut le double d’XP.'],['Thèmes, badges et titres','En montant de niveau, tu débloques des thèmes, des badges et des titres. Et comme tu viens d’arriver, voici ton premier titre :']];
+const WS=[['Bienvenue','Chaque jour, une série de 10 mots en kanjis. Tu tapes la lecture en hiragana et le sens en français. Choisis ton niveau JLPT, de N5 à N1 : plus il est difficile, plus tu gagnes d’XP.'],['L’XP, le combo et les gels','Chaque mot réussi te rapporte de l’XP et fait monter ton niveau de joueur. Un mot parfait (lecture et sens justes, sans aide) augmente ton combo de 5 %, jusqu’à ×2. Une erreur le remet à zéro. Le combo continue d’un jour à l’autre si tu ne te trompes pas. Les gels (2 maximum) te protègent d’une erreur ou d’un jour manqué.'],['Les aides','« Je ne sais pas » propose 4 réponses, pour la lecture comme pour le sens, en échange d’un XP réduit. Un mot réussi avec de l’aide reviendra plus vite. Si ta réponse est juste mais refusée, tu peux la contester, 2 fois par série. Si elle est proche, elle est « presque » et donne la moitié des points.'],['Ma liste et la galerie','Ajoute un mot à ta liste avec ☆ pour t’entraîner dessus à volonté (peu d’XP). Un mot entre dans la galerie quand tu le réussis 3 fois de suite dans les séries du jour.'],['Les textes','De courts textes à lire (lecture et sens des mots surlignés, dans l’ordre que tu veux) ou à compléter, comme au JLPT, avec 4 propositions par trou. Ils rapportent de l’XP, mais n’ont aucun lien avec le combo ni les séries. Le bouton « Quitter » annule la série en cours, XP et combo compris.'],['Défi du jour et mots rares','Le bouton « Défi du jour » propose trois défis (facile, moyen, difficile) qui rapportent 25, 50 ou 75 XP bonus. Tu peux choisir à n’importe quel moment de la journée, mais le choix est définitif. De temps en temps, un mot rare doré apparaît : il vaut le double d’XP.'],['Grammaire : Traduction','Dans « Type de jeux », le mode Traduction te donne des phrases à reconstruire avec des mots proposés (japonais vers français ou français vers japonais). Chaque série compte 10 phrases autour de 2 ou 3 points de grammaire. Après chaque phrase, une explication s’affiche et tu peux l’ajouter à ta liste de grammaire. Touche un mot japonais pour voir sa lecture, sans coût en XP. « Passer » rapporte 0 XP mais la phrase revient à la fin pour une deuxième chance. Pas de combo ni de contestation ici.'],['Thèmes, badges et titres','En montant de niveau, tu débloques des thèmes, des badges et des titres. Et comme tu viens d’arriver, voici ton premier titre :']];
 function wc(){const l=WI==WS.length-1;return`<h1>漢字 · règles du jeu</h1><div class=card><h2>${WS[WI][0]}</h2><p>${WS[WI][1]}</p>${l?`<p class=wt>« ${title(1)} »</p>`:''}</div><p class=prog style="text-align:center">${WI+1} / ${WS.length}</p><div class=row>${WI?`<button onclick="WI--;draw()">←</button>`:''}${l?'':`<button onclick="wx()">Passer</button>`}<button class=main onclick="${l?'wx()':'WI++;draw()'}">${l?'C’est parti !':'Suivant'}</button></div>`}
 function wx(){S.wl=1;save();V='home';WI=0;draw()}
 let LS=[],LN=10;
@@ -211,9 +316,9 @@ const rl=id=>{S.list.splice(S.list.indexOf(id),1);save();draw()};
 let SC='',SM='';
 function sg(){try{SC='KJ1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));SM=''}catch(e){SM='Impossible de générer le code.'}draw()}
 function sk(){const e=$('sc');if(!e)return;e.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}SM=ok?'Code copié.':'Sélectionne le code et copie-le (Ctrl+C ou appui long).';draw()}
-function sr(){const raw=($('ri').value||'').replace(/[\s\u200b-\u200d\ufeff"'«»]/g,'');try{const m=raw.match(/^kj1:?/i),b=m?raw.slice(m[0].length):raw;if(!b)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o!='object'||typeof o.xp!='number')throw 0;S=Object.assign({xp:0,combo:0,fr:0,pd:0,last:null,done:{},st:{},list:[],syn:{},lv:'N5',th:0,wl:1,ds:0,pf:0,mx:0,dc:null,h:[],fx:1},o);save();SM='Progression restaurée.';V='home';draw()}catch(e){SM='Code invalide : vérifie que tu as copié le code en entier.';draw()}}
+function sr(){const raw=($('ri').value||'').replace(/[\s\u200b-\u200d\ufeff"'«»]/g,'');try{const m=raw.match(/^kj1:?/i),b=m?raw.slice(m[0].length):raw;if(!b)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o!='object'||typeof o.xp!='number')throw 0;S=Object.assign({xp:0,combo:0,fr:0,pd:0,last:null,done:{},st:{},list:[],syn:{},lv:'N5',th:0,wl:1,ds:0,pf:0,mx:0,dc:null,h:[],fx:1,gt:'N5',gs:{},gl:[],gz:{}},o);save();SM='Progression restaurée.';V='home';draw()}catch(e){SM='Code invalide : vérifie que tu as copié le code en entier.';draw()}}
 function sv(){return`${backP}<h2>Sauvegarde</h2><p class=prog>Génère un code, puis colle-le sur un autre appareil ou un autre site pour retrouver ta progression.</p><div class=row><button onclick="sg()">Générer mon code</button></div>${SC?`<textarea id=sc readonly rows=4>${SC}</textarea><div class=row><button onclick="sk()">Copier le code</button></div>`:''}<h2>Restauration</h2><p class=prog>Colle un code ici. Attention : il remplace la progression actuelle de cet appareil.</p><textarea id=ri rows=4 placeholder="KJ1:..."></textarea><div class=row><button class=main onclick="sr()">Restaurer</button></div>${SM?`<p class=res>${SM}</p>`:''}`}
-function txm(){return`${back}<h2>Textes · ${S.lv}</h2><p class=prog>Le niveau se choisit sur l’accueil. XP sans combo ni série.</p><div class=card><h2>Lire</h2><p>Lis le texte, puis donne la lecture et le sens des mots surlignés.</p><div class=row><button class=main onclick="start('read')">Lire un texte</button></div></div><div class=card><h2>Compléter</h2><p>Texte à trous, comme au JLPT : choisis le bon mot parmi 4 propositions. « Passer » ne rapporte aucun XP.</p><div class=row><button class=main onclick="startC()">Compléter un texte</button></div></div>`}
+function txm(){return`${backT}<h2>Textes · ${S.lv}</h2><p class=prog>Le niveau se choisit sur l’accueil. XP sans combo ni série.</p><div class=card><h2>Lire</h2><p>Lis le texte, puis donne la lecture et le sens des mots surlignés.</p><div class=row><button class=main onclick="start('read')">Lire un texte</button></div></div><div class=card><h2>Compléter</h2><p>Texte à trous, comme au JLPT : choisis le bon mot parmi 4 propositions. « Passer » ne rapporte aucun XP.</p><div class=row><button class=main onclick="startC()">Compléter un texte</button></div></div>`}
 function startC(){const l=S.lv,k=Math.random()*RT[l].length|0,e=RT[l][k],cz=CZ[l][k];const ws=[...e[0].matchAll(RX)].map(x=>x[1]).filter(x=>cz[x]).map(x=>({k:x,lv:l,ch:shuffle([x,...cz[x]])}));if(!ws.length)return;Q={mode:'cloze',tx:e[0],tr:e[1],dn:[],rs:[],snap:JSON.stringify(S),ws,i:0,cont:0,xp:0,perf:0,notes:[],cur:null};V='play';draw()}
 function rc(){return Q.tx.replace(RX,(_,k)=>{const j=Q.ws.findIndex(w=>w.k==k);if(j<0)return k;if(Q.dn[j])return`<span class="${Q.rs[j]==1?'cok':'cko'}">${k}</span>`;return`<a class="wk${j==Q.i?' on':''}" onclick="pk(${j})">（${j+1}）</a>`})}
 function clz(){const w=Q.ws[Q.i];return`${stats()}<div class=prog>Trou ${Q.dn.filter(Boolean).length+1} / ${Q.ws.length}</div>${qb()}<div class=card><p class=txt>${rc()}</p><span class=lv>${w.lv} · trou ${Q.i+1}</span><div class=chs>${w.ch.map(c=>`<button onclick="ca('${c}')">${c}</button>`).join('')}</div><div class=row><button onclick="cp()">Passer</button></div></div>`}
@@ -231,7 +336,7 @@ function stats(){const[L,x,n]=lvl(),w=x/n*100,o=LX==null||LX>w?(LX==null?w:0):LX
 function home(){const done=S.done[S.lv]===dayn(),mc=Object.values(S.st).filter(s=>s.m).length;
 return`<h1>漢字 · une série par jour</h1>${stats()}${hs()}<h2>Niveau JLPT</h2><div class=chips>${Object.keys(D).map(l=>`<button class="chip ${l==S.lv?'on':''}" onclick="S.lv='${l}';save();draw()">${l}${lb(l)}</button>`).join('')}</div><p class=prog>${dt()}</p>
 <div class=row><button class=main ${done?'disabled':''} onclick="start('daily')">${done?'Série du jour terminée ✓':'Série du jour · '+S.lv}</button></div>
-<div class=row><button onclick="V='dcs';DQ=0;draw()">${dcl()}</button></div><div class=row><button onclick="V='mxs';draw()">Mélange</button></div><div class=row><button onclick="V='txm';draw()">Textes · ${S.lv}</button></div><div class=row><button onclick="V='list';draw()">Ma liste (${S.list.length})</button><button onclick="V='pr';draw()">Mon profil</button></div><div class=row><button onclick="V='wc';WI=0;draw()">Règles du jeu</button></div>`}
+<div class=row><button onclick="V='dcs';DQ=0;draw()">${dcl()}</button></div><div class=row><button onclick="V='tj';draw()">Type de jeux</button></div><div class=row><button onclick="V='list';draw()">Ma liste (${S.list.length})</button><button onclick="V='pr';draw()">Mon profil</button></div><div class=row><button onclick="V='wc';WI=0;draw()">Règles du jeu</button></div>`}
 const mxc=()=>{const m=S.mix=S.mix||{};if(!Array.isArray(m.lv))m.lv=Object.keys(D);if(![20,30,40,50].includes(m.n))m.n=20;m.nm=!!m.nm;return m};
 const mxAvail=l=>wordsOf(l).filter(w=>!mxc().nm||!(S.st[w.id]||{}).m);
 const mxPool=()=>mxc().lv.flatMap(mxAvail);
@@ -239,9 +344,9 @@ function mxt(l){const m=mxc(),i=m.lv.indexOf(l);i<0?m.lv.push(l):m.lv.splice(i,1
 function mxn(n){mxc().n=n;save();draw()}
 function mxm(){const m=mxc();m.nm=!m.nm;save();draw()}
 function mxs(){const m=mxc(),tot=mxPool().length,k=Math.min(m.n,tot);
-return`${back}<h2>Mélange</h2><p class=prog>Mots tirés au hasard dans les niveaux choisis. XP réduit, sans combo ni série.</p><h2>Niveaux</h2><div class=chips>${Object.keys(D).map(l=>`<button class="chip ${m.lv.includes(l)?'on':''}" aria-pressed="${m.lv.includes(l)}" onclick="mxt('${l}')">${l}<small>${mxAvail(l).length} mots</small></button>`).join('')}</div><h2>Nombre de mots</h2><div class=chips>${[20,30,40,50].map(n=>`<button class="chip ${m.n==n?'on':''}" aria-pressed="${m.n==n}" onclick="mxn(${n})">${n}</button>`).join('')}</div><h2>Mots</h2><div class=row><button class="${m.nm?'on':''}" aria-pressed="${m.nm}" onclick="mxm()">${m.nm?'☑':'☐'} Seulement les mots non maîtrisés</button></div><p class=prog>${tot?(k<m.n?'Seulement '+tot+' mots disponibles : la série en comptera '+k+'.':'Série de '+k+' mots.'):(m.lv.length?'Aucun mot disponible avec ces réglages.':'Choisis au moins un niveau.')}</p><div class=row><button class=main ${tot?'':'disabled'} onclick="start('mix')">Commencer</button></div>`}
+return`${backT}<h2>Mélange</h2><p class=prog>Mots tirés au hasard dans les niveaux choisis. XP réduit, sans combo ni série.</p><h2>Niveaux</h2><div class=chips>${Object.keys(D).map(l=>`<button class="chip ${m.lv.includes(l)?'on':''}" aria-pressed="${m.lv.includes(l)}" onclick="mxt('${l}')">${l}<small>${mxAvail(l).length} mots</small></button>`).join('')}</div><h2>Nombre de mots</h2><div class=chips>${[20,30,40,50].map(n=>`<button class="chip ${m.n==n?'on':''}" aria-pressed="${m.n==n}" onclick="mxn(${n})">${n}</button>`).join('')}</div><h2>Mots</h2><div class=row><button class="${m.nm?'on':''}" aria-pressed="${m.nm}" onclick="mxm()">${m.nm?'☑':'☐'} Seulement les mots non maîtrisés</button></div><p class=prog>${tot?(k<m.n?'Seulement '+tot+' mots disponibles : la série en comptera '+k+'.':'Série de '+k+' mots.'):(m.lv.length?'Aucun mot disponible avec ces réglages.':'Choisis au moins un niveau.')}</p><div class=row><button class=main ${tot?'':'disabled'} onclick="start('mix')">Commencer</button></div>`}
 function start(mode){let pool,tx='',tr='';if(mode=='read'){const e=RT[S.lv][Math.random()*RT[S.lv].length|0];tx=e[0];tr=e[1];pool=[...tx.matchAll(RX)].map(x=>({id:x[1],lv:S.lv,k:x[1],r:[x[2]],m:x[3].split(',')}))}else pool=mode=='daily'?wordsOf(S.lv):mode=='mix'?mxPool():S.list.map(i=>byId[i]).filter(w=>w&&(!LS.length||LS.includes(w.lv)));if(!pool.length)return;Q={mode,tx,tr,dn:[],snap:JSON.stringify(S),ws:mode=='read'?pool:shuffle(pick(pool,mode=='mix'?mxc().n:mode=='list'?LN:10)),i:0,cont:2,xp:0,perf:0,help:false,helpM:false,cur:null,notes:[]};Q.gd=Q.ws.map(()=>false);if(mode!='read'){let k=0;Q.gd=Q.ws.map(()=>k<2&&Math.random()<.08?(k++,true):false)}Q.cmax=mode=='mix'?Math.max(1,Math.round(Q.ws.length/5)):2;Q.cont=Q.cmax;V='play';draw()}
-function play(){if(Q.mode=='cloze')return clz();const w=Q.ws[Q.i];if(Q.cur)return fb(w);
+function play(){if(Q.mode=='gram')return gpl();if(Q.mode=='cloze')return clz();const w=Q.ws[Q.i];if(Q.cur)return fb(w);
 return`${stats()}<div class=prog>Mot ${Q.i+1}/${Q.ws.length} · contestations ${Q.cont}/${Q.cmax}</div>${qb()}<div class="card${(Q.gd||[])[Q.i]?' gold':''}">${(Q.gd||[])[Q.i]?'<div class=gl>✨ Mot rare · XP ×2</div>':''}${Q.tx?`<p class=txt>${rt()}</p>`:''}<div class=kj>${w.k}</div><span class=lv>${w.lv}</span>
 <input id=rd placeholder="Lecture en hiragana" autocomplete=off autocapitalize=off lang=ja onkeydown="if(event.key=='Enter')$('mn').focus()">
 <div id=ch class=chs></div>
@@ -285,7 +390,7 @@ save();draw()}
 const aw=k=>`<button class=sm onclick="tw('${k}')">${S.list.includes(k)?'★ Dans ma liste':'☆ Ajouter à ma liste'}</button>`;
 function tw(k){const i=S.list.indexOf(k);i<0?S.list.push(k):S.list.splice(i,1);save();draw()}
 function cwl(){if(!Q||Q.mode!='cloze')return'';return`<h2>Mots du texte</h2>`+Q.ws.map(w=>{const x=byId[w.k];return`<div class=tg><span><b>${w.k}</b> <small>${x?x.r[0]+' · '+x.m[0]:''}</small></span>${x?aw(w.k):''}</div>`}).join('')}
-function sum(){return`${stats()}<div class=card><h2>${Q.tx?'Texte terminé':'Série terminée'}</h2>${Q.tx?`<p class=txt>${rt()}</p><p class=res><b>${Q.tr}</b></p>${cwl()}`:''}<p>+${Q.xp} XP · ${Q.perf}/${Q.ws.length} mots parfaits</p>${Q.notes.map(n=>`<p class=res>${n}</p>`).join('')}<p><small>Les mots ratés ou aidés reviendront plus vite.</small></p><div class=row><button class=main onclick="V='home';draw()">Accueil</button></div></div>`}
+function sum(){if(Q.mode=='gram')return gsum();return`${stats()}<div class=card><h2>${Q.tx?'Texte terminé':'Série terminée'}</h2>${Q.tx?`<p class=txt>${rt()}</p><p class=res><b>${Q.tr}</b></p>${cwl()}`:''}<p>+${Q.xp} XP · ${Q.perf}/${Q.ws.length} mots parfaits</p>${Q.notes.map(n=>`<p class=res>${n}</p>`).join('')}<p><small>Les mots ratés ou aidés reviendront plus vite.</small></p><div class=row><button class=main onclick="V='home';draw()">Accueil</button></div></div>`}
 function list(){const ws=S.list.map(i=>byId[i]).filter(Boolean),sel=LS.length?ws.filter(w=>LS.includes(w.lv)).length:ws.length;
 return back+'<h2>Ma liste ('+ws.length+')</h2>'+(ws.length?`<div class=chips>${Object.keys(D).map(l=>`<button class="chip ${LS.includes(l)?'on':''}" onclick="tl('${l}')">${l}<small>${ws.filter(w=>w.lv==l).length}</small></button>`).join('')}</div><p class=prog>${LS.length?'Niveaux choisis : '+LS.join(', '):'Aucun niveau coché : tous les niveaux sont inclus'}</p><div class=row><button onclick="LN=LN==10?20:10;draw()">Série de ${LN} mots</button><button class=main ${sel?'':'disabled'} onclick="start('list')">S’entraîner (${sel})</button></div><p><small>XP réduit, sans combo ni maîtrise.</small></p>`+grp(ws).filter(g=>g[1].length).map(g=>`<h2>${g[0]} · ${g[1].length}</h2>`+g[1].map(w=>`<div class=li><span>${w.k}</span><span><small>${w.r[0]} · ${w.m[0]}</small></span><button onclick="rl('${w.id}')">Retirer</button></div>`).join('')).join(''):'<p><small>Vide pour l’instant. Ajoute des mots avec ☆ après une réponse.</small></p>')}
 function gal(){const m=ALL.filter(w=>(S.st[w.id]||{}).m);return backP+'<h2>Galerie des mots maîtrisés</h2>'+Object.keys(D).map(l=>{const q=lp(l),a=m.filter(w=>w.lv==l);return`<h2>${l} · ${q.m} / ${q.n} maîtrisés</h2>`+(a.length?`<div class=grid>${a.map(w=>`<div${S.st[w.id].mt===dayn()?' class=gn':''}>${w.k}<small>${w.r[0]}</small></div>`).join('')}</div>`:'<p><small>Aucun mot pour l’instant.</small></p>')}).join('')}
@@ -336,7 +441,121 @@ for(let j=FQ.length-1;j>=0;j--)if(FQ[j].t=='mast')toast(FQ.splice(j,1)[0]);
 if(FQ.length&&!$('ov')){shw(FQ.shift());return}
 if(!FQ.length&&!$('ov')&&V=='sum'&&Q&&Q.perf&&Q.perf==Q.ws.length&&!Q.fxd&&Q.mode!='read'&&Q.mode!='cloze'){Q.fxd=1;if(!nofx())burst()}}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('ov'))ovx()});
-function draw(){$('app').innerHTML={home,play,sum,list,gal,th,bd,wc,sv,pr,sta,txm,mxs,dcs}[V]();document.querySelectorAll('input,textarea').forEach(e=>{e.setAttribute('autocapitalize','off');e.setAttribute('autocorrect','off');e.setAttribute('spellcheck','false')});ap();const e=$('rd');if(e)e.focus();post()}
+const GD={
+N5:[
+["n5a","A は B です / じゃありません","<b>は</b> (lu « wa ») marque le thème de la phrase et <b>です</b> équivaut à « est » (poli). La négation se fait avec <b>じゃありません</b> (ou <b>ではありません</b>, plus formel). Pour poser une question, on ajoute <b>か</b> en fin de phrase. Exemple : これは本です。 = C’est un livre.",[
+"私|わたし は 先生|せんせい です;;je suis professeur;;学生|がくせい 医者|いしゃ じゃ ありません;;étudiant médecin il êtes;;;;;;0",
+"これ は 本|ほん じゃ ありません;;ce n'est pas un livre;;です 鉛筆|えんぴつ では の;;cahier une stylo sont;;これ は 本 では ありません;;;;0",
+"私の|わたしの 友だち|ともだち は 日本人|にほんじん です;;mon ami est japonais;;学生|がくせい が じゃ 先生|せんせい;;amie japonaise étudiant ton;;;;mon amie est japonaise;;0",
+"彼|かれ は 医者|いしゃ じゃ ありません;;il n'est pas médecin;;です 学生|がくせい が 先生|せんせい;;elle est infirmier ne;;;;;;0",
+"これ は 学校|がっこう です か;;est-ce une école;;が を の じゃ;;livre hôpital c'est sont;;;;c'est une école;;1"]],
+["n5b","～を～ます (verbe + complément)","<b>を</b> (lu « o ») marque le complément d’objet direct : ce sur quoi porte l’action. Le verbe en <b>～ます</b> est la forme polie du présent / futur. Structure : sujet は + objet を + verbe. Exemple : 水を飲みます。 = Je bois de l’eau.",[
+"私|わたし は 水|みず を 飲みます|のみます;;je bois de l'eau;;食べます|たべます が に で;;mange du thé tu;;;;;;0",
+"私|わたし は 朝ごはん|あさごはん を 食べます|たべます;;je mange le petit-déjeuner;;飲みます|のみます が に で;;bois la dîner tu;;;;;;0",
+"私|わたし は 毎日|まいにち 日本語|にほんご を 勉強します|べんきょうします;;j'étudie le japonais tous les jours;;英語|えいご 昨日|きのう が 本|ほん;;anglais hier étudiez ton;;私 は 日本語 を 毎日 勉強します;;tous les jours j'étudie le japonais;;0",
+"私|わたし は 友だち|ともだち と 映画|えいが を 見ます|みます;;je regarde un film avec un ami;;が に の 本|ほん;;livre lis chez dans;;私 は 映画 を 友だち と 見ます;;;;0",
+"彼女|かのじょ は 手紙|てがみ を 書きます|かきます;;elle écrit une lettre;;読みます|よみます が に 本|ほん;;lit il journal ton;;;;;;0"]],
+["n5c","に / へ (direction, heure, destinataire, but)","<b>に</b> marque le point d’arrivée (学校に行きます), l’heure précise (七時に), le destinataire (友だちに) et le but d’un déplacement (買い物に行きます). <b>へ</b> (lu « e ») marque la direction et peut remplacer に avec les verbes de déplacement. Exemple : 学校に行きます。 = Je vais à l’école.",[
+"私|わたし は 学校|がっこう に 行きます|いきます;;je vais à l'école;;へ で を 来ます|きます;;viens au de en;;私 は 学校 へ 行きます;;;;0",
+"私|わたし は 七時|しちじ に 起きます|おきます;;je me lève à sept heures;;で 寝ます|ねます を へ;;couche huit dans te;;;;;;0",
+"母|はは は 東京|とうきょう へ 行きます|いきます;;ma mère va à Tokyo;;に で 来ます|きます が;;vient mon père au;;母 は 東京 に 行きます;;;;0",
+"私|わたし は 友だち|ともだち に 本|ほん を あげます;;je donne un livre à un ami;;で が もらいます と;;reçois une chez de;;;;;;0",
+"私|わたし は 土曜日|どようび に 買い物|かいもの に 行きます|いきます;;samedi je vais faire les courses;;で を 学校|がっこう が;;école au manger dimanche;;土曜日 に 私 は 買い物 に 行きます;;je vais faire les courses samedi;;0"]],
+["n5d","で (lieu de l’action, moyen)","<b>で</b> indique le lieu où se déroule l’action (学校で勉強します) et le moyen utilisé (電車で行きます). À ne pas confondre avec <b>に</b>, qui marque l’arrivée ou le lieu d’existence. Exemple : 図書館で本を読みます。 = Je lis un livre à la bibliothèque.",[
+"私|わたし は 学校|がっこう で 日本語|にほんご を 勉強します|べんきょうします;;j'étudie le japonais à l'école;;に が 英語|えいご 行きます|いきます;;dans au anglais étudiez;;私 は 日本語 を 学校 で 勉強します;;;;0",
+"私|わたし は 電車|でんしゃ で 学校|がっこう に 行きます|いきます;;je vais à l'école en train;;を と 車|くるま が;;voiture bus au dans;;私 は 学校 に 電車 で 行きます;;;;0",
+"私|わたし は 図書館|としょかん で 本|ほん を 読みます|よみます;;je lis un livre à la bibliothèque;;に が 借ります|かります 書きます|かきます;;écris école emprunte au;;私 は 本 を 図書館 で 読みます;;;;0",
+"私|わたし は 公園|こうえん で 友だち|ともだち と 遊びます|あそびます;;je joue avec un ami au parc;;に を が 行きます|いきます;;dans livre jouer chez;;私 は 友だち と 公園 で 遊びます;;je joue au parc avec un ami;;0",
+"私|わたし は 家|いえ で テレビ を 見ます|みます;;je regarde la télévision à la maison;;に が 映画|えいが 聞きます|ききます;;écoute un chez film;;私 は テレビ を 家 で 見ます;;;;0"]],
+["n5e","～たいです (vouloir faire)","On prend la racine du verbe (forme ます sans ます) et on ajoute <b>たい</b> : 飲みます → 飲みたい. Avec <b>です</b>, c’est poli. L’objet se marque par <b>を</b> ou <b>が</b>. Négatif : <b>～たくないです</b> (ne pas vouloir). Exemple : 日本に行きたいです。 = Je veux aller au Japon.",[
+"私|わたし は 水|みず が 飲みたい|のみたい です;;je veux boire de l'eau;;を 食べたい|たべたい に ます;;mange manger du veut;;私 は 水 を 飲みたい です;;;;0",
+"私|わたし は 日本|にほん に 行きたい|いきたい です;;je veux aller au Japon;;へ を 来たい|きたい で;;à visiter en venir;;私 は 日本 へ 行きたい です;;;;0",
+"今日|きょう は 何も|なにも 食べたくない|たべたくない です;;aujourd'hui je ne veux rien manger;;私|わたし が 飲みたくない|のみたくない 食べたい|たべたい;;boire tout dois beaucoup;;;;je ne veux rien manger aujourd'hui;;0",
+"何|なに が 食べたい|たべたい です か;;que voulez-vous manger;;を 飲みたい|のみたい 誰|だれ どこ;;où boire qui mange;;何 を 食べたい です か;;;;1",
+"私|わたし は 医者|いしゃ に なりたい です;;je veux devenir médecin;;が で 先生|せんせい なります;;être professeur infirmier deviens;;;;;;0"]],
+["n5f","～てください (s’il vous plaît, faites…)","On met le verbe à la <b>forme en て</b> puis on ajoute <b>ください</b> : c’est une demande polie ou une consigne. Exemple : 窓を開けてください。 = Ouvrez la fenêtre, s’il vous plaît.",[
+"ここ に 名前|なまえ を 書いて|かいて ください;;écrivez votre nom ici;;で が 読んで|よんで 住所|じゅうしょ;;adresse lisez tout mon;;名前 を ここ に 書いて ください;;écrivez ici votre nom;;0",
+"ゆっくり 話して|はなして ください;;parlez lentement;;速く|はやく 書いて|かいて を も;;vite écrivez bien dites;;;;;;0",
+"ちょっと 待って|まって ください;;attendez un instant;;来て|きて 少し|すこし ね に;;venez longtemps partez dehors;;少し 待って ください;;;;0",
+"窓|まど を 開けて|あけて ください;;ouvrez la fenêtre;;閉めて|しめて が に ドア;;fermez porte ma nos;;;;;;0",
+"毎日|まいにち 薬|くすり を 飲んで|のんで ください;;prenez le médicament tous les jours;;で 食べて|たべて 水|みず が;;mangez l'eau matin mon;;薬 を 毎日 飲んで ください;;tous les jours prenez le médicament;;0"]]
+],
+N4:[
+["n4a","～たことがある (avoir déjà fait)","Forme passée en <b>た</b> + <b>ことがあります</b> = avoir déjà vécu cette expérience. Négatif : <b>ことがありません</b> (ne jamais avoir fait). Exemple : 日本に行ったことがあります。 = Je suis déjà allé(e) au Japon.",[
+"私|わたし は 日本|にほん に 行った|いった こと が あります;;je suis déjà allé au Japon;;へ 行く|いく ありません で;;allée vais en souvent;;私 は 日本 へ 行った こと が あります;;je suis déjà allée au Japon;;0",
+"私|わたし は 寿司|すし を 食べた|たべた こと が あります;;j'ai déjà mangé des sushis;;飲んだ|のんだ ありません に が;;bu du souvent vu;;;;;;0",
+"私|わたし は 富士山|ふじさん に 登った|のぼった こと が ありません;;je ne suis jamais monté sur le mont Fuji;;登る|のぼる を あります で;;déjà allé dans en;;私 は 富士山 を 登った こと が ありません;;;;0",
+"彼女|かのじょ は 外国|がいこく に 住んだ|すんだ こと が あります;;elle a déjà vécu à l'étranger;;で 行った|いった ありません 彼|かれ;;il habité en visité;;;;elle a déjà habité à l'étranger;;0",
+"パリ に 行った|いった こと が あります か;;êtes-vous déjà allé à Paris;;へ 行く|いく ません を;;es-tu allée en jamais;;パリ へ 行った こと が あります か;;es-tu déjà allé à Paris#êtes-vous déjà allée à Paris#es-tu déjà allée à Paris;;1"]],
+["n4b","～てもいい / ～てはいけない (permission, interdiction)","<b>～てもいいです</b> exprime la permission (« on peut… ») ; avec <b>か</b>, on la demande : ～てもいいですか ? (« puis-je… ? »). <b>～てはいけません</b> exprime l’interdiction (« il ne faut pas… »). Les deux se construisent sur la forme en て. Exemple : ここで食べてもいいです。 = Vous pouvez manger ici.",[
+"ここ で 写真|しゃしん を 撮っても|とっても いい です か;;puis-je prendre une photo ici;;は 撮っては|とっては いけません 見ても|みても;;voir des dois-je vidéo;;写真 を ここ で 撮っても いい です か;;;;1",
+"ここ で 食べても|たべても いい です;;vous pouvez manger ici;;は 食べては|たべては いけません 飲んでも|のんでも;;devez boire tu jamais;;;;ici vous pouvez manger;;0",
+"ここ で たばこ を 吸っては|すっては いけません;;il est interdit de fumer ici;;も 吸っても|すっても ます いい;;permis autorisé manger ne;;たばこ を ここ で 吸っては いけません;;ici il est interdit de fumer;;0",
+"図書館|としょかん で 大きい|おおきい 声|こえ で 話しては|はなしては いけません;;il ne faut pas parler fort dans la bibliothèque;;は 話しても|はなしても いい 小さい|ちいさい;;doucement autorisé tout au;;;;;;0",
+"今|いま 帰っても|かえっても いい です か;;puis-je rentrer maintenant;;帰っては|かえっては いけません 来ても|きても も;;venir hier dois-je jamais;;;;maintenant puis-je rentrer;;1"]],
+["n4c","～ことができる (pouvoir, savoir faire)","Forme du dictionnaire + <b>ことができます</b> : pouvoir / savoir faire quelque chose. Négatif : <b>ことができません</b>. On peut aussi utiliser la forme potentielle du verbe (話す → 話せます). Exemple : 日本語を話すことができます。 = Je peux (je sais) parler japonais.",[
+"私|わたし は 日本語|にほんご を 話す|はなす こと が できます;;je peux parler japonais;;話せます|はなせます に の ます;;sais comprendre anglais dois;;私 は 日本語 を 話せます;;je sais parler japonais;;0",
+"駅|えき で 切符|きっぷ を 買う|かう こと が できます;;on peut acheter un billet à la gare;;売る|うる に できません が;;vendre tu au ticket;;;;on peut acheter un ticket à la gare;;0",
+"ここ では 泳ぐ|およぐ こと が できません;;on ne peut pas nager ici;;できます 走る|はしる 泳げません|およげません も;;peux courir jamais je;;ここ では 泳げません;;;;0",
+"彼|かれ は 料理|りょうり を する こと が できません;;il ne sait pas cuisiner;;できます 作る|つくる 彼女|かのじょ で;;peut elle manger jamais;;;;il ne peut pas cuisiner;;0",
+"一人|ひとり で 電車|でんしゃ に 乗る|のる こと が できます か;;pouvez-vous prendre le train tout seul;;を 乗れます|のれます ません 駅|えき;;peux-tu seule ensemble ce;;一人 で 電車 に 乗れます か;;peux-tu prendre le train tout seul#pouvez-vous prendre le train tout seule#peux-tu prendre le train tout seule;;1"]],
+["n4d","～てから (après avoir…)","Forme en <b>て</b> + <b>から</b> = « après avoir… » : la première action est terminée avant que la seconde ne commence. Exemple : 手を洗ってから食べます。 = Je mange après m’être lavé les mains.",[
+"私|わたし は 食べて|たべて から 歯|は を 磨きます|みがきます;;je me brosse les dents après avoir mangé;;食べた|たべた 前|まえ が に;;avant lave te mangeons;;食べて から 私 は 歯 を 磨きます;;après avoir mangé je me brosse les dents;;0",
+"私|わたし は 宿題|しゅくだい を して から 遊びます|あそびます;;je joue après avoir fait mes devoirs;;前|まえ に が 勉強|べんきょう;;avant ton regarde à;;;;après avoir fait mes devoirs je joue;;0",
+"私|わたし は 手|て を 洗って|あらって から 食べます|たべます;;je mange après m'être lavé les mains;;前|まえ に を 洗う|あらう;;avant ma lave tu;;;;après m'être lavé les mains je mange;;0",
+"私|わたし は 仕事|しごと が 終わって|おわって から 帰ります|かえります;;je rentre une fois le travail terminé;;前|まえ に を 終わる|おわる;;avant pendant tôt fini;;;;je rentre une fois le travail fini;;0",
+"私|わたし は 電話|でんわ を して から 行きます|いきます;;je pars après avoir téléphoné;;前|まえ に が する;;avant viens appelé reste;;;;je pars après avoir appelé;;0"]],
+["n4e","～ながら (en même temps)","Racine du verbe (forme ます sans ます) + <b>ながら</b> = faire deux actions en même temps. L’action principale est celle de la fin de phrase. Exemple : 音楽を聞きながら勉強します。 = J’étudie en écoutant de la musique.",[
+"私|わたし は 音楽|おんがく を 聞き|きき ながら 勉強します|べんきょうします;;j'étudie en écoutant de la musique;;聞いて|きいて が に 歌い|うたい;;lisant mon après boire;;;;j'étudie en écoutant la musique;;0",
+"私|わたし は テレビ を 見|み ながら ご飯|ごはん を 食べます|たべます;;je mange en regardant la télévision;;見て|みて 聞き|きき に が;;lisant boire pendant après;;;;;;0",
+"彼|かれ は 歌い|うたい ながら 歩きます|あるきます;;il marche en chantant;;歌って|うたって に を 走り|はしり;;court chante elle dans;;;;;;0",
+"母|はは は 料理|りょうり を し ながら 話します|はなします;;ma mère parle en cuisinant;;して 聞き|きき に が;;écoute cuisine mon père;;;;;;0",
+"私|わたし は コーヒー を 飲み|のみ ながら 新聞|しんぶん を 読みます|よみます;;je lis le journal en buvant du café;;飲んで|のんで 食べ|たべ に が;;mangeant un thé lisant;;;;je lis le journal en buvant un café;;0"]],
+["n4f","～たら (si, quand)","Forme passée en <b>た</b> + <b>ら</b> = « si… » (condition) ou « quand… / une fois que… ». La phrase principale exprime le résultat, une demande, une envie ou une invitation. Exemple : 雨が降ったら、家にいます。 = S’il pleut, je reste à la maison.",[
+"雨|あめ が 降ったら|ふったら 家|いえ に います;;s'il pleut je reste à la maison;;降ると|ふると 降る|ふる 出かけます|でかけます で;;pleuvait sors dans demain;;雨 が 降ると 家 に います;;;;0",
+"お金|おかね が あったら 車|くるま を 買いたい|かいたい です;;si j'avais de l'argent je voudrais acheter une voiture;;あれば 買います|かいます ありません の;;j'ai veux achète vendre;;;;si j'ai de l'argent je veux acheter une voiture#si j'ai de l'argent je voudrais acheter une voiture;;0",
+"日本|にほん に 着いたら|ついたら 電話|でんわ します;;quand j'arriverai au Japon je téléphonerai;;着く|つく 着くと|つくと 来たら|きたら に;;suis arrivé appelle en;;;;;;0",
+"時間|じかん が あったら 一緒|いっしょ に 行きましょう|いきましょう;;si tu as le temps allons-y ensemble;;あれば 一人|ひとり で が;;vous avez seul du;;;;si vous avez le temps allons-y ensemble;;0",
+"安かったら|やすかったら 買います|かいます;;si c'est bon marché j'achète;;安い|やすい 高かったら|たかかったら 売ります|うります が;;cher achète vendez prix;;;;j'achète si c'est bon marché;;0"]]
+]};
+/* ===== Grammaire : Traduction ===== */
+const gt0=s=>s.split(' ').filter(Boolean).map(t=>{const p=t.split('|');return{k:p[0],r:p[1]||''}});
+const gps=str=>{const a=str.split(';;').map(x=>x.trim());return{j:gt0(a[0]),f:a[1].split(' ').filter(Boolean),dj:gt0(a[2]||''),df:(a[3]||'').split(' ').filter(Boolean),ja:(a[4]||'').split('#').map(x=>x.trim()).filter(Boolean),fa:(a[5]||'').split('#').map(x=>x.trim()).filter(Boolean),q:a[6]=='1'}};
+const GR={};for(const l in GD)GR[l]=GD[l].map(p=>({id:p[0],lv:l,n:p[1],e:p[2],s:p[3].map(gps)}));
+const GBY={};Object.values(GR).forEach(a=>a.forEach(p=>GBY[p.id]=p));
+const gseen=l=>(GR[l]||[]).filter(p=>S.gs&&S.gs[p.id]).length;
+const gcap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const gjr=t=>t.r?`<ruby>${t.k}<rt>${t.r}</rt></ruby>`:t.k;
+const gfr=x=>gcap(x.f.join(' '))+(x.q?' ?':'.');
+const gjp=x=>x.j.map(t=>`<span class="jw on">${gjr(t)}</span>`).join('')+(x.q?'？':'。');
+const backT=`<button class=back onclick="V='tj';draw()">← Type de jeux</button>`;
+function tj(){return`${back}<h2>Type de jeux</h2><h2>Kanji</h2><div class=row><button onclick="V='mxs';draw()">Mélange</button></div><div class=row><button onclick="V='txm';draw()">Textes · ${S.lv}</button></div><h2>Grammaire</h2><div class=row><button onclick="V='gts';draw()">Traduction</button></div><div class=row><button onclick="V='gls';draw()">Ma liste de grammaire (${S.gl.length})</button></div>`}
+function gts(){const l=S.gt;return`${backT}<h2>Traduction</h2><p class=prog>Reconstruis des phrases avec les mots proposés, en japonais ou en français. Chaque série de 10 phrases explore 2 ou 3 points de grammaire. Illimité par jour, XP sans combo ni série.</p><h2>Niveau</h2><div class=chips>${Object.keys(D).map(k=>GR[k]?`<button class="chip ${k==l?'on':''}" aria-pressed="${k==l}" onclick="S.gt='${k}';save();draw()">${k}<small>${gseen(k)}/${GR[k].length}</small></button>`:`<button class=chip disabled>${k}<small>bientôt</small></button>`).join('')}</div><div class=card><h2>Grammaires vues · ${l}</h2><div class=bar><i style="width:${gseen(l)/GR[l].length*100}%"></i></div><p class=prog>${gseen(l)} / ${GR[l].length} points de grammaire vus</p></div><div class=row><button class=main onclick="gstart('${l}')">Commencer · ${l}</button></div>`}
+function gls(){const ps=S.gl.map(i=>GBY[i]).filter(Boolean);return`${backT}<h2>Ma liste de grammaire (${ps.length})</h2>${ps.length?`<div class=row><button class=main onclick="grev()">Réviser ma liste</button></div><p><small>XP réduit (×0,3), sans combo ni série.</small></p>`+Object.keys(GR).map(l=>{const g=ps.filter(p=>p.lv==l);return g.length?`<h2>${l} · ${g.length}</h2>`+g.map(p=>`<div class=card><h2>${p.n}</h2><p>${p.e}</p><div class=row><button onclick="gtg('${p.id}')">Retirer</button></div></div>`).join(''):''}).join(''):'<p><small>Vide pour l’instant. Ajoute un point de grammaire avec le bouton qui apparaît après chaque phrase.</small></p>'}`}
+function gtg(id){const i=S.gl.indexOf(id);i<0?S.gl.push(id):S.gl.splice(i,1);save();draw()}
+function gxp(p){const L0=lvl()[0];S.xp+=p;Q.xp+=p;const L1=lvl()[0];for(let L=L0+1;L<=L1;L++){Q.notes.push('Niveau '+L+' atteint !');fq({t:'lvl',L});if(TL.includes(L)){Q.notes.push('Nouveau titre : '+title(L));fq({t:'title',L})}TH.forEach((t,j)=>{if(t.L==L&&L>1){Q.notes.push('Thème débloqué : '+t.n);fq({t:'theme',i:j})}});if(L%5==0&&S.fr<2){S.fr++;Q.notes.push('Un gel gagné.')}}}
+function gnew(){const it=Q.ws[Q.ord[Q.p]],x=it.s,t=it.d=='jf'?[...x.f,...x.df].map(k=>({k,r:''})):[...x.j,...x.dj];Q.T=t.map((e,i)=>({id:i,k:e.k,r:e.r}));Q.sh=shuffle(Q.T.map(e=>e.id));Q.a=[];Q.fb=null;Q.my='';const z=it.p.id+it.i;S.gz[z]=(S.gz[z]||0)+1}
+function gset(c,rev,l){c.forEach(x=>x.d=Math.random()<.5?'jf':'fj');c=shuffle(c);Q={mode:'gram',rv:rev,lv:l||'',snap:JSON.stringify(S),ws:c,ord:c.map((_,i)=>i),p:0,sec:{},xp:0,perf:0,notes:[],cq:0,rd:0,pr:{},fb:null};[...new Set(c.map(x=>x.p.id))].forEach(id=>S.gs[id]=(S.gs[id]||0)+1);gnew();save();V='play';draw()}
+function gstart(l){const ps=GR[l];if(!ps)return;const k=Math.random()<.5?2:3,cnt=k==2?[5,5]:[4,3,3],sel=shuffle([...ps]).sort((a,b)=>(S.gs[a.id]||0)-(S.gs[b.id]||0)).slice(0,k);let c=[];sel.forEach((p,j)=>{shuffle(p.s.map((_,i)=>i)).sort((a,b)=>(S.gz[p.id+a]||0)-(S.gz[p.id+b]||0)).slice(0,cnt[j]).forEach(i=>c.push({p,i,s:p.s[i]}))});gset(c,false,l)}
+function grev(){const ps=shuffle(S.gl.map(i=>GBY[i]).filter(Boolean)).slice(0,3);if(!ps.length)return;let c=[];ps.forEach(p=>p.s.forEach((s,i)=>c.push({p,i,s})));gset(shuffle(c).slice(0,10),true,'')}
+function gtap(id){const i=Q.a.indexOf(id);i<0?Q.a.push(id):Q.a.splice(i,1);draw()}
+function gpr(i){Q.pr[i]=!Q.pr[i];draw()}
+function grd(){Q.rd=Q.rd?0:1;draw()}
+function gok(it,k){const x=it.s;if(it.d=='jf'){const a=k.join(' ').toLowerCase();return[x.f.join(' '),...x.fa].some(z=>z.toLowerCase()==a)}const a=k.join('');return[x.j.map(t=>t.k).join(''),...x.ja.map(z=>z.split(' ').join(''))].includes(a)}
+function gval(){const it=Q.ws[Q.ord[Q.p]],k=Q.a.map(i=>Q.T[i].k);if(!k.length)return;Q.my=it.d=='jf'?gcap(k.join(' '))+(it.s.q?' ?':'.'):k.join('')+(it.s.q?'？':'。');gans(gok(it,k)?'ok':'ko')}
+function gans(r){const s=Q.ord[Q.p],it=Q.ws[s];let p=0;if(r=='ok'){p=Math.round(XPL[it.p.lv]*(Q.rv?.3:1));gxp(p);if(!Q.sec[s])Q.perf++}if(r=='sk'&&!Q.sec[s]){Q.sec[s]=1;Q.ord.push(s)}Q.fb={r,p,rq:r=='sk'&&Q.ord.lastIndexOf(s)>Q.p&&Q.ord.length>Q.ws.length&&Q.ord.filter(z=>z==s).length==2};Q.cq=0;save();draw()}
+function gnx(){Q.p++;if(Q.p>=Q.ord.length){save();V='sum';draw();return}gnew();draw()}
+function gpl(){const i=Q.ord[Q.p],it=Q.ws[i],x=it.s,p=it.p,f=Q.fb,rep=Q.p>=Q.ws.length,jf=it.d=='jf';
+const pj=x.j.map((t,n)=>`<span class="jw${Q.pr[n]?' on':''}" onclick="gpr(${n})">${gjr(t)}</span>`).join('')+(x.q?'？':'。');
+const tl=id=>{const t=Q.T[id];return jf?t.k:gjr(t)};
+const bank=Q.sh.map(id=>`<button class="tl${Q.a.includes(id)?' u':''}" ${f?'disabled':''} onclick="gtap(${id})">${tl(id)}</button>`).join('');
+const zone=Q.a.map(id=>`<button class=tl ${f?'disabled':''} onclick="gtap(${id})">${tl(id)}</button>`).join('');
+let h=`${stats()}<div class=prog>Phrase ${Q.p+1}/${Q.ord.length}${rep?' · deuxième chance':''}${Q.rv?' · révision (XP ×0,3)':''}</div>${qb()}<div class=card><span class=lv>${jf?'Traduis en français':'Traduis en japonais'}${jf?' · touche un mot pour sa lecture':''}</span><p class=gq>${jf?pj:gfr(x)}</p>`;
+if(!f)h+=`<div class="az${Q.rd?' rdon':''}">${zone||'<small>Touche les mots pour construire la phrase</small>'}</div><div class="bk${Q.rd?' rdon':''}">${bank}</div>${jf?'':`<div class=row><button class="${Q.rd?'on':''}" onclick="grd()">あ Lectures : ${Q.rd?'affichées':'masquées'} (0 XP)</button></div>`}<div class=row><button onclick="gans('sk')">Passer</button><button class=main ${Q.a.length?'':'disabled'} onclick="gval()">Valider</button></div></div>`;
+else{h+=`<h2>${f.r=='ok'?'✓ Correct':f.r=='ko'?'✗ Pas tout à fait':'Phrase passée'}</h2>${f.r=='ko'?`<p class=res>Ta réponse : ${Q.my}</p>`:''}<p class=res>Japonais : <span class=gj>${gjp(x)}</span></p><p class=res>Français : <b>${gfr(x)}</b></p><p class=xpf>${f.r=='ok'?'+'+f.p+' XP':'0 XP'}</p>${f.r=='sk'?`<p><small>${f.rq?'Cette phrase reviendra à la fin de la série.':'Pas de nouvelle chance pour cette phrase.'}</small></p>`:''}</div><div class=card><h2>${p.lv} · ${p.n}</h2><p>${p.e}</p><div class=row><button class="${S.gl.includes(p.id)?'on':''}" onclick="gtg('${p.id}')">${S.gl.includes(p.id)?'✓ Dans ma liste de grammaire':'＋ Ajouter à ma liste de grammaire'}</button></div></div><div class=row><button class=main onclick="gnx()">${Q.p+1>=Q.ord.length?'Terminer':'Suivant'}</button></div>`}
+return h}
+function gsum(){const ps=[...new Set(Q.ws.map(x=>x.p))];return`${stats()}<div class=card><h2>Série terminée</h2><p>+${Q.xp} XP · ${Q.perf}/${Q.ws.length} phrases réussies du premier coup</p>${Q.notes.map(n=>`<p class=res>${n}</p>`).join('')}<p class=res>Points travaillés :</p>${ps.map(p=>`<p class=res><b>${p.lv} · ${p.n}</b></p>`).join('')}<div class=row><button class=main onclick="${Q.rv?'grev()':`gstart('${Q.lv}')`}">Nouvelle série</button></div><div class=row><button onclick="V='${Q.rv?'gls':'gts'}';draw()">${Q.rv?'Ma liste de grammaire':'Traduction'}</button><button onclick="V='home';draw()">Accueil</button></div></div>`}
+function draw(){$('app').innerHTML={home,play,sum,list,gal,th,bd,wc,sv,pr,sta,txm,mxs,dcs,tj,gts,gls}[V]();document.querySelectorAll('input,textarea').forEach(e=>{e.setAttribute('autocapitalize','off');e.setAttribute('autocorrect','off');e.setAttribute('spellcheck','false')});ap();const e=$('rd');if(e)e.focus();post()}
 draw();
 </script></body></html>
 
