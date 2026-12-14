@@ -315,6 +315,111 @@ body.nofx .kjs,body.nofx .pulse,body.nofx .stamp,body.nofx .xpf,body.nofx .gl,bo
 .tl{width:auto;flex:none;padding:8px 12px;font-size:1.05rem;border-radius:12px}.tl.u{opacity:.2;pointer-events:none}
 .az .tl{border-color:var(--ac)}
 .gj{font-size:1.1rem}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14121e;--tx:#efeaf8;--mu:#9d96bb;--ac:#9aa8ff;--ok:#6fdcb0;--wa:#ffc46b;--ko:#ff7f93;--ln:#3b3560;--glass:rgba(44,39,72,.72);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% -10%,#3a2f6e 0,transparent 50%),radial-gradient(circle at 0 100%,#4a2540 0,transparent 45%),var(--bg);color:var(--tx);font:16px/1.5 "Zen Kaku Gothic New",system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.1rem;margin:4px 0 12px;color:var(--mu);font-weight:400}
+h2{font-size:1rem;margin:20px 0 8px}
+button,input{font:inherit;color:inherit}
+button{background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.main{background:var(--ac);color:var(--on,#14121e);border-color:var(--ac);font-weight:700}
+.main:disabled{background:var(--glass);color:var(--mu)}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+.chips{display:flex;gap:8px}.chip{flex:1;padding:10px 0}.chip.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;background:var(--glass);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+.bar{height:6px;background:var(--tk);border-radius:3px;margin:4px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+small,.prog{color:var(--mu);font-size:.8rem}
+.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-top:10px}
+.kj{font:600 clamp(3rem,16vw,5rem)/1.1 "Shippori Mincho","Hiragino Mincho ProN",serif;text-align:center;text-shadow:0 0 28px rgba(154,168,255,.55);margin:6px 0 10px;word-break:keep-all}
+.lv{display:block;text-align:center;color:var(--mu);font-size:.8rem;margin-bottom:12px}
+input{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:8px}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.chs:empty{display:none}
+.res{margin:6px 0}.res b{color:var(--ac)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li span:first-child{font:600 1.5rem "Shippori Mincho",serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.grid div{background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:10px 4px;text-align:center;font:600 1.4rem "Shippori Mincho",serif}.grid small{display:block;font-family:inherit;font-weight:400}
+.pb{height:5px;background:var(--tk);border-radius:3px;margin-top:4px;overflow:hidden}.pb.d{position:relative}.pb.d i{position:absolute;left:0;top:0;height:100%}.pb i{display:block;height:100%}
+.chip small{display:block;font-size:.75rem}
+mark{background:rgba(154,168,255,.3);color:inherit;border-radius:4px;padding:0 2px}
+.txt{font-size:1.15rem;line-height:1.9;margin:0 0 8px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.wd{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;margin:0 3px;vertical-align:middle}.wd small{font-size:.6rem;color:var(--ac)}.wk{cursor:pointer;border-bottom:2px dotted var(--ac);font-weight:700}.wk.on{background:rgba(154,168,255,.3);border-radius:4px}
+#dc{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}#app{position:relative;z-index:1}.dt{position:absolute;top:0;left:0;width:min(62vw,500px)}.db{position:absolute;bottom:0;right:0;width:min(88vw,680px)}
+.pt{position:absolute;top:-30px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffe3ee,#f4a3c0);opacity:.85;animation:fl linear infinite}
+@keyframes fl{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(70px,50vh) rotate(260deg)}100%{transform:translate(-30px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.pt{display:none}}
+.wt{font-size:1.2rem;font-weight:700;color:var(--ac);text-align:center;margin:12px 0 0}
+textarea{width:100%;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:8px;font:inherit;font-size:.8rem;color:inherit;word-break:break-all}
+.cok{color:var(--ok);font-weight:700}.cko{color:var(--ko);font-weight:700;text-decoration:underline wavy}
+.sm{font-size:.82rem;padding:6px 10px;min-height:40px;white-space:nowrap;flex:none}
+button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.back{background:none;border:0;color:var(--mu);padding:4px 0;min-height:0}
+
+.bar i{transition:width .9s ease}
+.dts{display:flex;gap:3px;margin:6px 0 10px}.dts i{flex:1;height:7px;border-radius:3px;background:var(--ok)}.dts i.n{background:var(--ko)}
+.hs b.v{color:var(--ac)}.hs>small{display:block;margin-top:6px}
+.kjs{animation:kjs 1.1s ease-out}
+@keyframes kjs{0%{text-shadow:0 0 0 rgba(255,215,120,0)}35%{text-shadow:0 0 38px rgba(255,220,130,.95),0 0 12px rgba(255,255,255,.6)}100%{text-shadow:0 0 28px rgba(154,168,255,.55)}}
+.pulse{display:inline-block;animation:pls .7s ease-out}
+@keyframes pls{0%{transform:scale(1)}40%{transform:scale(1.4);color:var(--wa)}100%{transform:scale(1)}}
+.card.gold{border-color:#ffd36b;box-shadow:0 0 18px rgba(255,211,107,.35);position:relative;overflow:hidden}
+.card.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,230,160,.25) 50%,transparent 65%);transform:translateX(-100%);animation:shm 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes shm{to{transform:translateX(100%)}}
+.gl{color:#ffd36b;font-weight:700;text-align:center;font-size:.9rem;animation:gpop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes gpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.xpf{text-align:center;font-weight:700;color:var(--ok);margin:6px 0;animation:xpf 1.4s ease-out both}
+.xpf.g{color:#ffd36b}.xpf.st{animation:none}
+@keyframes xpf{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+.rvw{text-align:center;margin:2px 0 10px}.rvw small{display:block;margin-bottom:4px}
+.stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);border-radius:8px;padding:2px 12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);animation:stp 1.7s ease both}
+.stamp.st{animation:none}
+@keyframes stp{0%{opacity:0;transform:scale(2.2) rotate(-14deg);color:var(--ko);border-color:var(--ko)}22%{opacity:1;transform:scale(1) rotate(-6deg);color:var(--ko);border-color:var(--ko)}55%{transform:rotateX(0) rotate(-6deg);color:var(--ko);border-color:var(--ko)}75%{transform:rotateX(90deg) rotate(-6deg)}100%{transform:rotateX(0) rotate(-6deg);color:var(--ok);border-color:var(--ok)}}
+#ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,5,16,.72);padding:20px;animation:fi .25s both}
+@keyframes fi{from{opacity:0}}
+.oc{background:var(--bgc,#1b1830);color:var(--tx);border:1px solid var(--ac);border-radius:20px;padding:24px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(0,0,0,.45)}
+.oc.unf{transform-origin:top;animation:unf .7s ease both}
+@keyframes unf{0%{transform:scaleY(.05);opacity:0}100%{transform:scaleY(1);opacity:1}}
+.oc .ttl{font:600 1.5rem/1.35 "Shippori Mincho",serif;color:var(--ac);margin:10px 0 16px}
+.big{font:700 5rem/1 "Shippori Mincho",serif;color:var(--ac);animation:bigin .8s cubic-bezier(.2,1.4,.4,1) both;margin:6px 0 16px}
+@keyframes bigin{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:51;opacity:0;animation:fl2 .7s ease-out}
+@keyframes fl2{0%{opacity:.65}100%{opacity:0}}
+.medal{font-size:4rem;display:inline-block;animation:mdl 1.3s ease both;margin:4px 0 8px}
+@keyframes mdl{0%{transform:rotateY(0) scale(.3)}60%{transform:rotateY(720deg) scale(1.2)}100%{transform:rotateY(720deg) scale(1)}}
+.chk{width:64px;height:64px;margin:4px auto 8px;display:block}.chk path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .7s .25s ease forwards}.chk circle{fill:none;stroke:var(--ok);stroke-width:4}
+@keyframes dr{to{stroke-dashoffset:0}}
+.ts{position:fixed;left:50%;bottom:24px;z-index:40;display:flex;align-items:center;gap:14px;background:var(--bgc,#1b1830);color:var(--tx);border:1px solid var(--ac);border-radius:16px;padding:10px 18px;transform:translateX(-50%);animation:tsa 2.9s ease both;pointer-events:none}
+@keyframes tsa{0%{opacity:0;transform:translate(-50%,20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.eng{display:inline-block;font:600 2.4rem/1 "Shippori Mincho",serif;color:var(--ac);animation:eng 1.2s ease both}
+@keyframes eng{0%{opacity:0;transform:scale(1.8);filter:blur(6px)}60%{opacity:1;transform:scale(.95);filter:blur(0)}100%{transform:scale(1);text-shadow:0 1px 0 rgba(255,255,255,.3),0 -1px 0 rgba(0,0,0,.55)}}
+.grid div{text-shadow:0 1px 0 rgba(255,255,255,.12),0 -1px 0 rgba(0,0,0,.35)}
+.grid div.gn{animation:eng 1.2s ease both;border-color:var(--ac)}
+.sel{border-color:var(--ac)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:45}
+.fp{position:absolute;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
+.fp.up{animation-name:rise}
+@keyframes rise{0%{opacity:0}15%{opacity:1}to{transform:translate(var(--dx),-112vh) rotate(var(--rot));opacity:0}}
+@media (prefers-reduced-motion:reduce){.kjs,.pulse,.stamp,.xpf,.gl,.big,.medal,.oc,.eng,#ov,.flash,.ts,.card.gold::after,.chk path,.grid div.gn{animation:none!important}.chk path{stroke-dashoffset:0}.bar i{transition:none}#fx{display:none}}
+body.nofx .kjs,body.nofx .pulse,body.nofx .stamp,body.nofx .xpf,body.nofx .gl,body.nofx .eng,body.nofx .card.gold::after,body.nofx .grid div.gn{animation:none!important}body.nofx .bar i{transition:none}body.nofx #fx{display:none}
+#bgl{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:0;pointer-events:none}
+.gq{font-size:1.25rem;text-align:center;margin:10px 0 16px;line-height:1.9}
+.jw{margin:0 2px;cursor:pointer;font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:1.35rem}
+.jw rt,.tl rt{visibility:hidden;font-size:.5em}.jw.on rt,.rdon .tl rt{visibility:visible}
+.az{min-height:58px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px dashed var(--ln);border-radius:12px}
+.bk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.tl{width:auto;flex:none;padding:8px 12px;font-size:1.05rem;border-radius:12px}.tl.u{opacity:.2;pointer-events:none}
+.az .tl{border-color:var(--ac)}
+.gj{font-size:1.1rem}
 </style></head><body><div id="bgl"></div><div id="app"></div>
 <script>
 const XPL={N5:5,N4:8,N3:12,N2:18,N1:25};
@@ -349,6 +454,11 @@ D.N4.push("引っ越す|ひっこす|déménager","片付ける|かたづける|
 D.N3.push("現在|げんざい|présent,actuellement,maintenant","過去|かこ|passé","未来|みらい|avenir,futur","都市|とし|ville,cité,métropole","人間|にんげん|être humain,humain,homme","世界|せかい|monde","歴史|れきし|histoire","宗教|しゅうきょう|religion","教育|きょういく|éducation,enseignement","治療|ちりょう|traitement,soin,soigner","健康|けんこう|santé,en bonne santé","安全|あんぜん|sécurité,sûr","危険|きけん|danger,risque,dangereux","迷惑|めいわく|dérangement,gêne,ennui,nuisance","例外|れいがい|exception","増える|ふえる|augmenter,s'accroître","減る|へる|diminuer,baisser,décroître","目立つ|めだつ|se remarquer,se faire remarquer,être visible","発見|はっけん|découverte,découvrir","発明|はつめい|invention,inventer");
 D.N2.push("管理|かんり|gestion,administration,gérer","保護|ほご|protection,protéger","保存|ほぞん|conservation,sauvegarde,conserver","解釈|かいしゃく|interprétation,interpréter","指摘|してき|remarque,souligner,signaler","志望|しぼう|souhait,aspiration,ambition,candidature","観察|かんさつ|observation,observer","実現|じつげん|réalisation,concrétisation,réaliser,se réaliser","設置|せっち|installation,mise en place,installer","開催|かいさい|tenue,organisation,organiser,avoir lieu","募集|ぼしゅう|recrutement,appel à candidatures,recruter","修正|しゅうせい|correction,modification,corriger,rectifier","反映|はんえい|reflet,refléter","予測|よそく|prévision,prévoir,anticiper","判明|はんめい|se révéler,s'avérer,être établi,devenir clair","対応|たいおう|réponse,prise en charge,faire face,correspondre","依頼|いらい|demande,requête,solliciter,commande","要請|ようせい|demande officielle,requête,solliciter,exiger","保証|ほしょう|garantie,garantir","構成|こうせい|composition,structure,constituer");
 D.N1.push("偏る|かたよる|être partial,pencher,être déséquilibré","紛れる|まぎれる|se confondre,se mêler,se perdre,être distrait","煩わしい|わずらわしい|ennuyeux,gênant,fâcheux,pénible","潔い|いさぎよい|noble,courageux,honorable,sans lâcheté","巧妙|こうみょう|habile,ingénieux,astucieux","緻密|ちみつ|minutieux,précis,méticuleux,détaillé","曖昧|あいまい|vague,ambigu,flou","顕在|けんざい|manifeste,apparent,patent","俯瞰|ふかん|vue d'ensemble,vue plongeante,vue à vol d'oiseau","一括|いっかつ|en bloc,globalement,en une fois","促す|うながす|inciter,presser,encourager","戒める|いましめる|avertir,réprimander,mettre en garde","称える|たたえる|louer,faire l'éloge,saluer","絡む|からむ|s'enrouler,s'emmêler,être lié,chercher querelle","拘る|こだわる|tenir à,être pointilleux sur,se préoccuper de","蔑む|さげすむ|mépriser,dédaigner","嘆く|なげく|se lamenter,déplorer,gémir","慈悲|じひ|miséricorde,compassion,pitié","概して|がいして|en général,globalement","辛辣|しんらつ|acerbe,mordant,caustique");
+D.N5.push("一|いち|un","二|に|deux","三|さん|trois","四|よん,し|quatre","五|ご|cinq","六|ろく|six","七|なな,しち|sept","八|はち|huit","九|きゅう,く|neuf","十|じゅう|dix","百|ひゃく|cent","千|せん|mille","万|まん|dix mille","円|えん|yen,cercle","月|つき,げつ|lune,mois","火|ひ,か|feu,mardi","金|かね,きん|argent,or,vendredi","日|ひ,にち|jour,soleil","年|とし,ねん|année,âge","何|なに,なん|quoi,que,qu'est-ce que","上|うえ|dessus,haut,en haut","下|した|dessous,bas,en bas","中|なか|milieu,intérieur,dedans","外|そと|dehors,extérieur","大学|だいがく|université","病気|びょうき|maladie,malade","仕事|しごと|travail,emploi,métier","言葉|ことば|mot,langue,parole","音楽|おんがく|musique","映画|えいが|film,cinéma","写真|しゃしん|photo,photographie","料理|りょうり|cuisine,plat,cuisiner","部屋|へや|pièce,chambre","窓|まど|fenêtre","道|みち|chemin,route,rue","町|まち|ville,quartier,bourg","銀行|ぎんこう|banque","郵便局|ゆうびんきょく|bureau de poste,poste","公園|こうえん|parc,jardin public","靴|くつ|chaussures","服|ふく|vêtements,habits","傘|かさ|parapluie","野菜|やさい|légume,légumes","果物|くだもの|fruit,fruits","卵|たまご|œuf","牛乳|ぎゅうにゅう|lait","お茶|おちゃ|thé","酒|さけ|alcool,saké","毎朝|まいあさ|chaque matin,tous les matins","毎週|まいしゅう|chaque semaine,toutes les semaines","今週|こんしゅう|cette semaine","今月|こんげつ|ce mois-ci","来月|らいげつ|mois prochain","先月|せんげつ|mois dernier","去年|きょねん|année dernière","今朝|けさ|ce matin","今晩|こんばん|ce soir","夕方|ゆうがた|soir,fin d'après-midi","春|はる|printemps","夏|なつ|été","秋|あき|automne","冬|ふゆ|hiver","立つ|たつ|se lever,être debout","待つ|まつ|attendre","持つ|もつ|tenir,porter,posséder","使う|つかう|utiliser,employer","作る|つくる|faire,fabriquer,préparer","入る|はいる|entrer","出る|でる|sortir,partir","帰る|かえる|rentrer,retourner","会う|あう|rencontrer,voir","起きる|おきる|se lever,se réveiller","寝る|ねる|dormir,se coucher","住む|すむ|habiter,vivre","知る|しる|connaître,savoir","思う|おもう|penser,croire","働く|はたらく|travailler","遊ぶ|あそぶ|jouer,s'amuser","泳ぐ|およぐ|nager","歌う|うたう|chanter","死ぬ|しぬ|mourir","生まれる|うまれる|naître","開ける|あける|ouvrir","閉める|しめる|fermer","着る|きる|porter (un vêtement),enfiler","乗る|のる|monter (dans un véhicule),prendre","降りる|おりる|descendre","貸す|かす|prêter","借りる|かりる|emprunter","習う|ならう|apprendre","疲れる|つかれる|être fatigué","小さい|ちいさい|petit","長い|ながい|long","短い|みじかい|court","古い|ふるい|vieux,ancien","多い|おおい|nombreux,beaucoup","少ない|すくない|peu nombreux,peu","重い|おもい|lourd","軽い|かるい|léger","強い|つよい|fort","弱い|よわい|faible","早い|はやい|tôt,précoce","速い|はやい|rapide","遅い|おそい|lent,tard","近い|ちかい|proche,près","遠い|とおい|loin","暑い|あつい|chaud (météo)","寒い|さむい|froid","美味しい|おいしい|délicieux,bon","忙しい|いそがしい|occupé","難しい|むずかしい|difficile","楽しい|たのしい|amusant,agréable","面白い|おもしろい|intéressant,drôle","広い|ひろい|spacieux,large","狭い|せまい|étroit,exigu","明るい|あかるい|lumineux,clair,gai","暗い|くらい|sombre,obscur","若い|わかい|jeune","同じ|おなじ|même,identique","有名|ゆうめい|célèbre","静か|しずか|calme,silencieux","便利|べんり|pratique,commode","上手|じょうず|habile,doué","下手|へた|maladroit,peu doué","大変|たいへん|difficile,pénible,énorme,grave","大丈夫|だいじょうぶ|ça va,pas de problème,sûr","一人|ひとり|une personne,seul","家族|かぞく|famille","兄|あに|grand frère","姉|あね|grande sœur","弟|おとうと|petit frère","妹|いもうと|petite sœur","自転車|じてんしゃ|vélo,bicyclette","飛行機|ひこうき|avion","辞書|じしょ|dictionnaire","新聞|しんぶん|journal","手紙|てがみ|lettre","切符|きっぷ|billet,ticket","宿題|しゅくだい|devoirs");
+D.N4.push("運転|うんてん|conduite,conduire","会場|かいじょう|lieu de réunion,salle","願う|ねがう|souhaiter,prier,demander","近所|きんじょ|voisinage,quartier","結婚|けっこん|mariage,se marier","故障|こしょう|panne,tomber en panne","工事|こうじ|travaux,chantier","交通|こうつう|circulation,transports","最後|さいご|fin,dernier","人口|じんこう|population","食事|しょくじ|repas,manger","親|おや|parents","信じる|しんじる|croire,avoir confiance","水道|すいどう|eau courante,adduction d'eau","世話|せわ|soin,s'occuper de","席|せき|siège,place","専門|せんもん|spécialité,domaine","卒業|そつぎょう|diplôme,être diplômé","大使館|たいしかん|ambassade","大事|だいじ|important,précieux","大会|たいかい|compétition,grande réunion","体|からだ|corps","台風|たいふう|typhon","倒れる|たおれる|tomber,s'effondrer","建てる|たてる|construire,bâtir","誘う|さそう|inviter,convier","立派|りっぱ|magnifique,remarquable","直す|なおす|réparer,corriger","治る|なおる|guérir","泊まる|とまる|loger,passer la nuit","止まる|とまる|s'arrêter","取る|とる|prendre","通る|とおる|passer,traverser","遅れる|おくれる|être en retard,retarder","続く|つづく|continuer,se poursuivre","包む|つつむ|envelopper,emballer","出発|しゅっぱつ|départ,partir","出席|しゅっせき|présence,assister","転ぶ|ころぶ|tomber,trébucher","都会|とかい|ville,grande ville","特に|とくに|en particulier,surtout","途中|とちゅう|en chemin,en cours de route","投げる|なげる|lancer,jeter","値段|ねだん|prix","熱|ねつ|fièvre,chaleur","眠る|ねむる|dormir","残る|のこる|rester","乗り物|のりもの|véhicule,moyen de transport","発音|はつおん|prononciation","花見|はなみ|contemplation des cerisiers en fleurs","離れる|はなれる|s'éloigner,se séparer","久しぶり|ひさしぶり|longtemps,cela fait longtemps","引く|ひく|tirer,retirer","光る|ひかる|briller","拾う|ひろう|ramasser","太い|ふとい|épais,gros","閉まる|しまる|se fermer","返事|へんじ|réponse","返す|かえす|rendre,retourner","方|ほう|côté,direction,personne (poli)","放送|ほうそう|diffusion,émission","僕|ぼく|je (masculin, familier)","負ける|まける|perdre,être battu","招待|しょうたい|invitation,inviter","見つける|みつける|trouver,découvrir","迷う|まよう|se perdre,hésiter","文法|ぶんぽう|grammaire","夢|ゆめ|rêve","予習|よしゅう|préparation d'un cours","復習|ふくしゅう|révision","予約|よやく|réservation,réserver","留学|りゅうがく|études à l'étranger","両親|りょうしん|parents,père et mère","連絡|れんらく|contact,prévenir","乾く|かわく|sécher,être sec","嫌い|きらい|détesté,ne pas aimer","汚れる|よごれる|se salir","壊れる|こわれる|se casser,tomber en panne","壊す|こわす|casser,détruire","割れる|われる|se briser,se fendre","折る|おる|plier,casser","厳しい|きびしい|sévère,strict,rigoureux","細い|ほそい|fin,mince","深い|ふかい|profond","浅い|あさい|peu profond,superficiel","硬い|かたい|dur,rigide","柔らかい|やわらかい|doux,tendre,mou","苦い|にがい|amer","甘い|あまい|sucré,doux","辛い|からい|piquant,épicé","遅刻|ちこく|retard,arriver en retard","禁止|きんし|interdiction,interdire","禁煙|きんえん|interdiction de fumer,non-fumeur","社長|しゃちょう|directeur,président (d'entreprise)","丁寧|ていねい|poli,soigneux","自由|じゆう|liberté,libre","自分|じぶん|soi-même,moi-même","不便|ふべん|peu pratique,incommode","安心|あんしん|tranquillité,soulagement,rassuré","残念|ざんねん|dommage,regrettable","十分|じゅうぶん|suffisant,assez","必要|ひつよう|nécessaire,besoin","無料|むりょう|gratuit","以上|いじょう|plus de,ce qui précède","以前|いぜん|auparavant,autrefois","突然|とつぜん|soudainement,tout à coup","急に|きゅうに|brusquement,soudain","必ず|かならず|sans faute,toujours,certainement");
+D.N3.push("営業|えいぎょう|vente,activité commerciale,ouverture","解説|かいせつ|commentaire,explication","確実|かくじつ|certain,sûr,fiable","感情|かんじょう|émotion,sentiment","感想|かんそう|impressions,avis","記憶|きおく|mémoire,souvenir","期待|きたい|attente,espoir,attendre","基準|きじゅん|norme,critère","規則|きそく|règle,règlement","競争|きょうそう|concurrence,compétition","共通|きょうつう|commun","興奮|こうふん|excitation,enthousiasme","区別|くべつ|distinction,différencier","経過|けいか|déroulement,écoulement (du temps)","決定|けってい|décision,décider","原則|げんそく|principe,règle générale","効果|こうか|effet,efficacité","国際|こくさい|international","個人|こじん|individu,personne","混雑|こんざつ|encombrement,foule","作業|さぎょう|travail,tâche","支持|しじ|soutien,appui","資格|しかく|qualification,diplôme","自信|じしん|confiance en soi","実力|じつりょく|compétence réelle,valeur","収入|しゅうにゅう|revenu,salaire","重要|じゅうよう|important,essentiel","賛成|さんせい|approbation,être d'accord","反対|はんたい|opposition,contraire","事実|じじつ|fait,réalité","実験|じっけん|expérience (scientifique)","順番|じゅんばん|ordre,tour","場面|ばめん|scène,situation","商品|しょうひん|marchandise,produit","職業|しょくぎょう|profession,métier","知識|ちしき|connaissances,savoir","進歩|しんぽ|progrès","信用|しんよう|confiance,crédit","数字|すうじ|chiffre,nombre","制限|せいげん|limite,restriction","成長|せいちょう|croissance,grandir","正直|しょうじき|honnête,franc","積極的|せっきょくてき|actif,positif","絶対|ぜったい|absolument,absolu","説得|せっとく|persuasion,convaincre","相手|あいて|partenaire,adversaire,interlocuteur","尊敬|そんけい|respect,respecter","体験|たいけん|expérience vécue","代表|だいひょう|représentant,représenter","中心|ちゅうしん|centre,cœur","注目|ちゅうもく|attention,remarquer","伝統|でんとう|tradition","同時|どうじ|en même temps,simultané","独立|どくりつ|indépendance,autonomie","入手|にゅうしゅ|obtention,se procurer","能力|のうりょく|capacité,aptitude","発展|はってん|développement,essor","反応|はんのう|réaction","必死|ひっし|acharné,désespéré","表情|ひょうじょう|expression du visage","不足|ふそく|manque,insuffisance","文章|ぶんしょう|texte,phrase,écrit","変更|へんこう|modification,changement","防止|ぼうし|prévention,empêcher","満足|まんぞく|satisfaction,satisfait","民族|みんぞく|peuple,ethnie","無駄|むだ|inutile,gaspillage","命令|めいれい|ordre,commandement","面接|めんせつ|entretien (d'embauche)","有効|ゆうこう|valide,efficace","余裕|よゆう|marge,aisance,temps libre","理解|りかい|compréhension,comprendre","理想|りそう|idéal","流行|りゅうこう|mode,tendance,épidémie","連続|れんぞく|suite,continu,consécutif","論文|ろんぶん|thèse,article scientifique","割合|わりあい|proportion,pourcentage","豊か|ゆたか|riche,abondant","確か|たしか|certain,sûr,sans doute","様子|ようす|état,apparence,situation","偶然|ぐうぜん|hasard,par hasard","次第に|しだいに|peu à peu,graduellement","相変わらず|あいかわらず|comme toujours,toujours pareil","思い出す|おもいだす|se rappeler,se souvenir","見つかる|みつかる|être trouvé,se trouver","受ける|うける|recevoir,passer (un examen),subir","受け取る|うけとる|recevoir,accepter","向かう|むかう|se diriger vers,faire face","変わる|かわる|changer,se transformer","加える|くわえる|ajouter","含む|ふくむ|contenir,inclure","認める|みとめる|admettre,reconnaître","求める|もとめる|demander,chercher,exiger","支える|ささえる|soutenir,supporter","守る|まもる|protéger,respecter,garder","争う|あらそう|se disputer,rivaliser","避ける|さける|éviter","防ぐ|ふせぐ|prévenir,empêcher");
+D.N2.push("経緯|けいい|déroulement,circonstances,historique","傾斜|けいしゃ|pente,inclinaison","軽減|けいげん|allègement,réduction","検索|けんさく|recherche,consultation","公平|こうへい|équité,impartial","構想|こうそう|conception,plan,projet","根本|こんぽん|racine,fondement","指導|しどう|encadrement,direction,guider","実態|じったい|réalité,état réel","辞退|じたい|décliner,renoncer","手配|てはい|arrangements,organisation","衰退|すいたい|déclin,décadence","推進|すいしん|promotion,faire avancer","推測|すいそく|conjecture,supposition","世論|よろん|opinion publique","設備|せつび|équipement,installations","摂取|せっしゅ|absorption,ingestion","組織|そしき|organisation,structure","損失|そんしつ|perte","耐える|たえる|supporter,endurer","打開|だかい|percée,sortir d'une impasse","担当|たんとう|charge,responsabilité,être chargé de","直面|ちょくめん|affronter,faire face","適用|てきよう|application,appliquer","展開|てんかい|déploiement,développement","統一|とういつ|unification,unifier","統計|とうけい|statistiques","同意|どうい|accord,consentement","到達|とうたつ|atteindre,parvenir","導入|どうにゅう|introduction,mise en place","特徴|とくちょう|caractéristique,trait","突破|とっぱ|percée,franchir","縮小|しゅくしょう|réduction,diminuer","破壊|はかい|destruction,détruire","発生|はっせい|apparition,survenir","反発|はんぱつ|rébellion,répulsion,rebond","悲観|ひかん|pessimisme","負債|ふさい|dette,passif","分野|ぶんや|domaine,secteur","変革|へんかく|réforme,transformation","補足|ほそく|complément,compléter","抑える|おさえる|contenir,réprimer,maîtriser","余地|よち|marge,place,possibilité","利害|りがい|intérêts,avantages et inconvénients","領域|りょういき|domaine,territoire","連携|れんけい|coordination,collaboration","老化|ろうか|vieillissement","論理|ろんり|logique","和らぐ|やわらぐ|s'adoucir,s'apaiser","割り当てる|わりあてる|attribuer,assigner","著しい|いちじるしい|remarquable,considérable","厳密|げんみつ|rigoureux,strict","緩やか|ゆるやか|doux,lent,souple","鮮明|せんめい|net,vif,clair","莫大|ばくだい|énorme,immense","多様|たよう|divers,varié","容易|ようい|facile,aisé","煩雑|はんざつ|compliqué,fastidieux","速やか|すみやか|rapide,prompt","著名|ちょめい|célèbre,renommé","暫く|しばらく|un moment,pendant quelque temps","概ね|おおむね|en gros,dans l'ensemble","極めて|きわめて|extrêmement","甚だ|はなはだ|très,fort,extrêmement","一層|いっそう|davantage,encore plus","依然|いぜん|toujours,encore","少なくとも|すくなくとも|au moins","既に|すでに|déjà","恐らく|おそらく|probablement","相次ぐ|あいつぐ|se succéder","備える|そなえる|se préparer,être doté de","招く|まねく|inviter,provoquer","損なう|そこなう|abîmer,nuire à","補う|おぎなう|compléter,compenser","納める|おさめる|payer,livrer","試みる|こころみる|tenter,essayer","巡る|めぐる|tourner autour de,faire le tour","及ぶ|およぶ|s'étendre à,atteindre","訴える|うったえる|se plaindre,intenter une action","築く|きずく|bâtir,édifier","控える|ひかえる|s'abstenir,se retenir","免れる|まぬかれる|échapper à,éviter","迫る|せまる|approcher,presser","敵|てき|ennemi,adversaire","緩む|ゆるむ|se relâcher,se desserrer");
+D.N1.push("暗黙|あんもく|tacite","威厳|いげん|dignité,majesté","一律|いちりつ|uniforme,sans distinction","潤う|うるおう|s'humidifier,s'enrichir","欺く|あざむく|tromper,duper","憂鬱|ゆううつ|mélancolie,morosité","援助|えんじょ|aide,soutien","掌握|しょうあく|maîtrise,emprise","畏敬|いけい|crainte révérencielle","汚染|おせん|pollution,contamination","概括|がいかつ|synthèse,résumer","画期的|かっきてき|révolutionnaire,décisif","該当|がいとう|correspondre à,concerner","喚起|かんき|éveiller,susciter","緩慢|かんまん|lenteur,lent","危惧|きぐ|crainte,appréhension","規範|きはん|norme,modèle","脚色|きゃくしょく|adaptation,enjolivement","却下|きゃっか|rejet,débouter","均衡|きんこう|équilibre","偶像|ぐうぞう|idole","結束|けっそく|union,solidarité","兼ねる|かねる|cumuler,faire office de","嫌悪|けんお|aversion,dégoût","検証|けんしょう|vérification,contrôle","謙虚|けんきょ|humble,modeste","懸命|けんめい|acharné,de toutes ses forces","絶妙|ぜつみょう|exquis,parfait","更新|こうしん|mise à jour,renouvellement","公然|こうぜん|public,ouvert","拘束|こうそく|contrainte,restriction","昇進|しょうしん|promotion","仰ぐ|あおぐ|lever les yeux,solliciter","酷い|ひどい|terrible,cruel","懲りる|こりる|en avoir assez,tirer la leçon","懐かしい|なつかしい|nostalgique,dont on se souvient avec plaisir","賄う|まかなう|financer,fournir","煽る|あおる|attiser,exciter","揺るぎない|ゆるぎない|inébranlable","阻害|そがい|entrave,obstruction","阻止|そし|empêchement,faire obstacle","措置|そち|mesure,disposition","疎か|おろそか|négligent,négligé","粗末|そまつ|grossier,pauvre,mauvais","蓄える|たくわえる|stocker,accumuler","滞在|たいざい|séjour","怠惰|たいだ|paresse","弛緩|しかん|relâchement","衰える|おとろえる|décliner,s'affaiblir","貫く|つらぬく|traverser,poursuivre jusqu'au bout","徹底|てってい|minutieux,complet","転嫁|てんか|transfert (de responsabilité)","踏まえる|ふまえる|s'appuyer sur,tenir compte de","排斥|はいせき|rejet,exclusion","破棄|はき|annulation,rupture","繁栄|はんえい|prospérité","氾濫|はんらん|débordement,inondation","微妙|びみょう|subtil,délicat","紛らわしい|まぎらわしい|prêtant à confusion","奮闘|ふんとう|lutte,efforts acharnés","抱負|ほうふ|ambition,aspiration","膨大|ぼうだい|énorme,volumineux","翻弄|ほんろう|ballotter,jouer avec","摩擦|まさつ|friction","魅了|みりょう|fasciner,charmer","滅亡|めつぼう|disparition,chute","網羅|もうら|couvrir,embrasser","目論む|もくろむ|projeter,manigancer","唯一|ゆいいつ|unique,seul","憂慮|ゆうりょ|préoccupation,inquiétude","要因|よういん|facteur,cause","理不尽|りふじん|déraisonnable,absurde","露骨|ろこつ|flagrant,cru","枠|わく|cadre,limite","賜る|たまわる|recevoir (hum.),accorder","嗜む|たしなむ|s'adonner à,pratiquer par goût","滑らか|なめらか|lisse,fluide","徐々に|じょじょに|peu à peu,progressivement","殊に|ことに|surtout,particulièrement","敢えて|あえて|oser,délibérément","切実|せつじつ|pressant,sincère","忽ち|たちまち|aussitôt,en un instant","遡る|さかのぼる|remonter (à),rétroagir","培う|つちかう|cultiver,former","賑わう|にぎわう|être animé,prospérer","勧誘|かんゆう|sollicitation,démarchage","誇張|こちょう|exagération","抜粋|ばっすい|extrait,citation","抹消|まっしょう|effacement,radiation","継承|けいしょう|héritage,succession","規律|きりつ|discipline","監視|かんし|surveillance","厄介|やっかい|ennuyeux,embarrassant","軌道|きどう|orbite,trajectoire","脱却|だっきゃく|se débarrasser de,sortir de");
 const wordsOf=l=>D[l].map(s=>{const[k,r,m]=s.split('|');return{id:k,lv:l,k,r:r.split(','),m:m.split(',')}});
 const ALL=Object.keys(D).flatMap(wordsOf),byId=Object.fromEntries(ALL.map(w=>[w.id,w]));
 let S;try{S=JSON.parse(localStorage.getItem('kj1'))}catch(e){}
@@ -725,6 +835,125 @@ const gbl=z=>z.split(' / ').map(b=>b.trim().split(' ').filter(Boolean));
 const gperm=a=>a.length<2?[a]:a.flatMap((x,i)=>gperm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
 const gexp=z=>gperm(gbl(z)).map(p=>p.flat().join(' '));
 const gps=str=>{const a=str.split(';;').map(x=>x.trim()),fb=gbl(a[1]);return{j:gt0(a[0]),f:fb.flat(),fp:gexp(a[1]),dj:gt0(a[2]||''),df:(a[3]||'').split(' ').filter(Boolean),ja:(a[4]||'').split('#').map(x=>x.trim()).filter(Boolean),fa:(a[5]||'').split('#').map(x=>x.trim()).filter(Boolean).flatMap(gexp),q:a[6]=='1',h:a[7]||''}};
+const GX={
+n5a:[
+"山田|やまだ さん は 会社員|かいしゃいん です;;monsieur Yamada est employé;;学生|がくせい じゃ が ありません;;madame sommes étudiant ton;;;;;;0",
+"あれ は 私|わたし の 傘|かさ じゃ ありません;;ce n'est pas mon parapluie;;です では が 本|ほん;;ton sac livre ça;;あれ は 私 の 傘 では ありません;;;;0",
+"お 母さん|かあさん は 先生|せんせい です か;;votre mère est-elle professeur;;が じゃ 医者|いしゃ ありません;;ma père elle est;;;;;;1"],
+n5b:[
+"私|わたし は 毎朝|まいあさ コーヒー を 飲みます|のみます;;je bois du café tous les matins;;食べます|たべます が に で;;mange thé l'eau soir;;;;;;0",
+"私|わたし は 新聞|しんぶん を 読みます|よみます;;je lis le journal;;書きます|かきます が に で;;écris un livre mon;;;;je lis un journal;;0",
+"私|わたし は 夜|よる 音楽|おんがく を 聞きます|ききます;;le soir / j'écoute de la musique;;見ます|みます が に で;;regarde matin la film;;;;;;0"],
+n5c:[
+"私|わたし は 八時|はちじ に 家|いえ を 出ます|でます;;je quitte la maison à huit heures;;で へ が 入ります|はいります;;sors sept dans l'école;;;;;;0",
+"私|わたし は 先生|せんせい に 質問|しつもん を します;;je pose une question au professeur;;で が へ 答えます|こたえます;;réponds la mon dans;;;;;;0",
+"弟|おとうと は 来年|らいねん 日本|にほん へ 来ます|きます;;mon petit frère viendra au Japon / l'année prochaine;;に で が 行きます|いきます;;vient ma sœur en;;弟 は 来年 日本 に 来ます;;;;0"],
+n5d:[
+"私|わたし は レストラン で 晩ご飯|ばんごはん を 食べます|たべます;;je dîne au restaurant;;に を が 飲みます|のみます;;déjeune dans mange chez;;;;;;0",
+"私|わたし は 鉛筆|えんぴつ で 手紙|てがみ を 書きます|かきます;;j'écris une lettre au crayon;;に が を 読みます|よみます;;lis lettres avec stylo;;;;;;0",
+"私|わたし は 毎日|まいにち 駅|えき で 友だち|ともだち に 会います|あいます;;je rencontre un ami à la gare tous les jours;;を が へ 来ます|きます;;vois amie dans l'école;;;;je vois un ami à la gare tous les jours;;0"],
+n5e:[
+"私|わたし は 新しい|あたらしい 靴|くつ が 買いたい|かいたい です;;je veux acheter de nouvelles chaussures;;を 売りたい|うりたい に ます;;vendre voulez des vieilles;;私 は 新しい 靴 を 買いたい です;;;;0",
+"夏休み|なつやすみ に 海|うみ へ 行きたい|いきたい です;;pendant les vacances d'été / je veux aller à la mer;;に を 帰りたい|かえりたい で;;vais plage au dans;;夏休み に 海 に 行きたい です;;;;0",
+"私|わたし は 今|いま 何も|なにも 飲みたくない|のみたくない です;;je ne veux rien boire maintenant;;が を 食べたくない|たべたくない ます;;manger aujourd'hui jamais tout;;;;;;0"],
+n5f:[
+"ここ に 座って|すわって ください;;asseyez-vous / ici;;立って|たって で が 待って|まって;;debout levez attendez là;;;;asseyez-vous là;;0",
+"もう 一度|いちど 言って|いって ください;;dites-le encore une fois;;聞いて|きいて が を 話して|はなして;;écoutez deux jamais tôt;;;;;;0",
+"電気|でんき を つけて ください;;allumez la lumière;;消して|けして が に ドア;;éteignez porte mon une;;;;allumez une lumière;;0"],
+n4a:[
+"私|わたし は 馬|うま に 乗った|のった こと が あります;;je suis déjà monté à cheval;;乗る|のる ありません を へ;;sur vais allée dans;;;;;;0",
+"彼|かれ は 日本|にほん の 映画|えいが を 見た|みた こと が ありません;;il n'a jamais vu de film japonais;;見る|みる が あります に;;déjà films un voir;;;;;;0",
+"富士山|ふじさん を 見た|みた こと が あります か;;avez-vous déjà vu le mont Fuji;;見る|みる が ません に;;as-tu vous jamais voir;;;;as-tu déjà vu le mont Fuji;;1"],
+n4b:[
+"この 部屋|へや で 寝ても|ねても いい です;;vous pouvez dormir dans cette chambre;;は 寝ては|ねては いけません 起きても|おきても;;devez lit ici ne;;;;;;0",
+"ここ に 車|くるま を 止めては|とめては いけません;;il ne faut pas garer la voiture / ici;;も 止めても|とめても いい ます;;peut stationner autorisé arrêter;;;;;;0",
+"先生|せんせい 質問|しつもん を しても いい です か;;professeur / puis-je poser une question;;しては いけません は 答えても|こたえても;;dois-je répondre la demander;;;;;;1"],
+n4c:[
+"私|わたし は 自転車|じてんしゃ に 乗る|のる こと が できます;;je sais faire du vélo;;乗れます|のれます に を ます;;peux monter ne conduire;;私 は 自転車 に 乗れます;;je peux faire du vélo;;0",
+"ここ で 写真|しゃしん を 撮る|とる こと は できません;;on ne peut pas prendre de photos / ici;;できます 撮った|とった が に;;peut photo jamais tu;;ここ で 写真 を 撮る こと が できません;;;;0",
+"彼|かれ は 漢字|かんじ を 書く|かく こと が できます;;il sait écrire des kanji;;書けます|かけます に を ます;;peut dessiner lire elle;;彼 は 漢字 を 書けます;;il peut écrire des kanji;;0"],
+n4d:[
+"私|わたし は 顔|かお を 洗って|あらって から 朝ごはん|あさごはん を 食べます|たべます;;je prends mon petit-déjeuner / après m'être lavé le visage;;前|まえ に が を;;mange avant les ton;;;;je mange mon petit-déjeuner après m'être lavé le visage;;0",
+"私|わたし は お風呂|おふろ に 入って|はいって から 寝ます|ねます;;je me couche après avoir pris un bain;;前|まえ に が を;;avant lavé dors douche;;;;je dors après avoir pris un bain;;0",
+"私|わたし は 駅|えき に 着いて|ついて から 電話|でんわ します;;je téléphone après être arrivé à la gare;;前|まえ に を する|する;;j'appelle avant allée suis;;;;j'appelle après être arrivé à la gare;;0"],
+n4e:[
+"私|わたし は 歩き|あるき ながら 音楽|おんがく を 聞きます|ききます;;j'écoute de la musique / en marchant;;聞いて|きいて が に 走り|はしり;;lis pendant courant ma;;;;;;0",
+"妹|いもうと は 笑い|わらい ながら 話します|はなします;;ma petite sœur parle / en riant;;笑って|わらって が を 泣き|なき;;pleurant grande frère mon;;;;;;0",
+"父|ちち は お茶|おちゃ を 飲み|のみ ながら 新聞|しんぶん を 読みます|よみます;;mon père lit le journal / en buvant du thé;;飲んで|のんで 食べ|たべ に が;;mangeant un café ma;;;;mon père lit le journal en buvant un thé;;0"],
+n4f:[
+"明日|あした 天気|てんき が よかったら 海|うみ へ 行きます|いきます;;s'il fait beau demain / je vais à la mer;;悪かったら|わるかったら に で が;;mauvais pleut quand ici;;明日 天気 が よかったら 海 に 行きます;;;;0",
+"分からなかったら|わからなかったら 先生|せんせい に 聞いて|きいて ください;;si vous ne comprenez pas / demandez au professeur;;分かったら|わかったら を が 答えて|こたえて;;comprends tu questions dites;;;;;;0",
+"暑かったら|あつかったら 窓|まど を 開けて|あけて ください;;s'il fait chaud / ouvrez la fenêtre;;寒かったら|さむかったら が を 閉めて|しめて;;froid une cette ton;;;;;;0"],
+n3a:[
+"毎朝|まいあさ 早く|はやく 起きる|おきる ように して います;;j'essaie de me lever tôt / tous les matins;;起きた|おきた なりました が と;;devenu levé couché souvent;;;;;;0",
+"赤ちゃん|あかちゃん は 歩ける|あるける ように なりました;;le bébé est devenu capable de marcher;;歩いた|あるいた しました が を;;seule mange petit enfants;;;;;;0"],
+n3b:[
+"私|わたし は 仕事|しごと を 変える|かえる こと に しました;;j'ai décidé de changer de travail;;なりました 変えた|かえた が の;;il été dû pris;;;;;;0",
+"来月|らいげつ 試験|しけん が ある こと に なりました;;il a été décidé qu'il y aura un examen le mois prochain;;しました あった|あった が の;;j'ai prévu annulé semaine;;;;;;0"],
+n3c:[
+"彼女|かのじょ は 今日|きょう 休み|やすみ の はず です;;elle doit être en congé aujourd'hui;;だ ない 来る|くる ので;;fermée devrait sur jamais;;;;elle devrait être en congé aujourd'hui;;0",
+"宿題|しゅくだい は もう 終わった|おわった はず です;;les devoirs doivent déjà être terminés;;だ ない 終わる|おわる が;;finis devraient fait ma;;;;les devoirs devraient déjà être terminés;;0"],
+n3d:[
+"彼|かれ は 肉|にく ばかり 食べて|たべて います;;il ne mange que de la viande;;だけ を 野菜|やさい が;;légumes beaucoup seul jamais;;彼 は 肉 だけ 食べて います;;;;0",
+"今|いま 帰った|かえった ばかり です;;je viens de rentrer;;帰る|かえる だけ が に;;vais maintenant suis tôt;;;;je viens de rentrer maintenant#maintenant je viens de rentrer;;0"],
+n3e:[
+"私|わたし は 友だち|ともだち に 会う|あう ために 東京|とうきょう へ 行きます|いきます;;je vais à Tokyo / pour voir un ami;;に ように が 会った|あった;;rencontrer amie ton maintenant;;;;je vais à Tokyo pour rencontrer un ami;;0",
+"新しい|あたらしい 車|くるま を 買う|かう ために お金|おかね を 貯めて|ためて います;;j'économise de l'argent / pour acheter une nouvelle voiture;;ように が 買った|かった ので;;dépense économisé ma ton;;;;;;0"],
+n3f:[
+"この 店|みせ は 人気|にんき が ある ようです;;ce magasin semble être populaire;;らしい です そう が;;sont célèbre vieux ici;;この 店 は 人気 が ある らしい です;;ce magasin semble être célèbre;;0",
+"昨日|きのう は 寒かった|さむかった らしい です;;il paraît qu'il a fait froid hier;;ようです でした 暑かった|あつかった が;;chaud semble demain aujourd'hui;;昨日 は 寒かった ようです;;il semble qu'il a fait froid hier;;0"],
+n3g:[
+"先生|せんせい は 毎朝|まいあさ 新聞|しんぶん を お 読み|よみ に なります;;tous les matins / le professeur lit le journal;;読みます|よみます お 拝読します|はいどくします が;;écrit mon sa lit;;;;;;0;;尊敬語",
+"どうぞ お 入り|はいり ください;;entrez / je vous en prie;;入って|はいって なります が いたします;;sortez ma de tu;;;;;;0;;尊敬語"],
+n3h:[
+"私|わたし が ご 案内|あんない します;;je vais vous guider;;なります を いらっしゃいます が;;montre mes guide ton;;;;je vous montre;;0;;謙譲語",
+"先生|せんせい の お 話|はなし を 伺いました|うかがいました;;j'ai écouté les propos du professeur;;聞きました|ききました おっしゃいました が お;;ton demandé parlé il;;;;;;0;;謙譲語"],
+n3i:[
+"ご 注文|ちゅうもん は お 決まり|きまり です か;;avez-vous choisi votre commande;;が ございます 決める|きめる ます;;ton choisie ma menu;;;;;;1;;丁寧語",
+"お 水|みず を お 持ち|もち いたします;;je vais vous apporter de l'eau;;します が 待って|まって ね;;apporte ma tu verre;;;;je vous apporte de l'eau;;0;;丁寧語"],
+n2a:[
+"先生|せんせい は 学生|がくせい に 対して|たいして とても 優しい|やさしい です;;le professeur est très gentil avec les étudiants;;について が 厳しい|きびしい を;;sévère envers étudiantes ton;;;;le professeur est très gentil envers les étudiants;;0",
+"この 問題|もんだい に 対して|たいして どう 思います|おもいます か;;que pensez-vous de ce problème;;について を が 考えます|かんがえます;;comment avis sur cette;;この 問題 について どう 思います か;;;;1"],
+n2b:[
+"季節|きせつ に よって 食べ物|たべもの が 変わります|かわります;;la nourriture change selon les saisons;;について が 同じ|おなじ を;;pareille chaque aucune ton;;;;;;0",
+"この 本|ほん は 有名な|ゆうめいな 作家|さっか に よって 書かれました|かかれました;;ce livre a été écrit par un écrivain célèbre;;に対して|にたいして が を 書きました|かきました;;peint pour sur ton;;;;;;0"],
+n2c:[
+"安い|やすい から 買った|かった わけ では ありません;;ce n'est pas parce que c'était bon marché que je l'ai acheté;;じゃ 高い|たかい ない が;;cher pour mais ton;;安い から 買った わけ じゃ ありません;;;;0",
+"お金|おかね が ない わけ では ありません;;ce n'est pas que je n'aie pas d'argent;;じゃ ある が を;;j'ai nul ton riche;;お金 が ない わけ じゃ ありません;;;;0"],
+n2d:[
+"この 店|みせ は 人気|にんき が ある に 違いありません|ちがいありません;;ce magasin est sûrement populaire;;かもしれません です だ が;;célèbre certainement doit être;;;;ce magasin est certainement populaire#ce magasin doit être populaire;;0",
+"彼|かれ は もう 家|いえ に 着いた|ついた に 違いありません|ちがいありません;;il est sûrement déjà arrivé à la maison;;かもしれません だ が ない;;sera certainement parti doit;;;;il est certainement déjà arrivé à la maison;;0"],
+n2e:[
+"私|わたし は 予定|よてい を 変え|かえ ざるを得ません|ざるをえません;;je suis obligé de changer mes plans;;変える|かえる ません が に;;dois ton les mon;;;;je dois changer mes plans;;0",
+"社長|しゃちょう の 命令|めいれい なので 従わ|したがわ ざるを得ません|ざるをえません;;c'est l'ordre du directeur / je suis obligé d'obéir;;従う|したがう ません が ので;;ses refuse dois mon;;;;;;0"],
+n2f:[
+"高い|たかい もの の 買って|かって しまいました;;bien que cher / je l'ai acheté;;けれど が 安い|やすい ました;;acheter marché mais vendu;;;;cher mais je l'ai acheté;;0",
+"分かって|わかって いる もの の やめられません;;je le sais / mais je ne peux pas m'arrêter;;けれど が 知って|しって する;;comprends bien arrêter jamais;;;;je comprends mais je ne peux pas m'arrêter;;0"]
+};
+GD.N3.forEach(p=>{if(GX[p[0]])p[3].push(...GX[p[0]])});GD.N2.forEach(p=>{if(GX[p[0]])p[3].push(...GX[p[0]])});GD.N5.forEach(p=>{if(GX[p[0]])p[3].push(...GX[p[0]])});GD.N4.forEach(p=>{if(GX[p[0]])p[3].push(...GX[p[0]])});
+GD.N3.push(
+["n3j","～うちに / ～ないうちに (pendant que, avant que)","<b>～うちに</b> : « pendant que… » (profiter d’un état qui ne durera pas). <b>～ないうちに</b> : « avant que… » (agir avant que la situation change). Exemple : 若いうちに旅行したいです。 = Je veux voyager pendant que je suis jeune.",[
+"若い|わかい うち に 旅行|りょこう したい です;;je veux voyager pendant que je suis jeune;;間に|あいだに が ない 年|とし;;vieux avant quand beaucoup;;若い 間に 旅行 したい です;;;;0",
+"雨|あめ が 降らない|ふらない うち に 帰りましょう|かえりましょう;;rentrons avant qu'il pleuve;;降る|ふる うち が 間に|あいだに;;pleut sous maintenant après;;;;;;0",
+"温かい|あたたかい うち に 食べて|たべて ください;;mangez pendant que c'est chaud;;冷たい|つめたい 間に|あいだに が から;;froid avant quand mangez-le;;温かい 間に 食べて ください;;;;0",
+"忘れない|わすれない うち に メモ を しましょう;;prenons des notes avant d'oublier;;忘れた|わすれた 間に|あいだに が に;;oublié pendant tu les;;;;;;0",
+"子ども|こども が 寝ている|ねている うち に 掃除|そうじ します;;je fais le ménage / pendant que l'enfant dort;;寝た|ねた 間に|あいだに が を;;dormi avant quand lave;;子ども が 寝ている 間に 掃除 します;;;;0",
+"日本|にほん に いる うち に 富士山|ふじさん に 登りたい|のぼりたい です;;je veux monter au mont Fuji / pendant que je suis au Japon;;間に|あいだに が 登った|のぼった を;;sur quand grimpé jamais;;;;;;0"]],
+["n3k","～たびに (chaque fois que)","<b>～たびに</b> : « chaque fois que… ». Verbe en forme dictionnaire + たびに, ou nom + の + たびに. Le résultat est une réaction qui se répète à chaque occasion. Exemple : この歌を聞くたびに、昔を思い出します。 = Chaque fois que j’écoute cette chanson, je me souviens du passé.",[
+"この 歌|うた を 聞く|きく たびに 昔|むかし を 思い出します|おもいだします;;chaque fois que j'écoute cette chanson je me souviens du passé;;聞いた|きいた ごとに が の;;quand une demain souvent;;この 歌 を 聞く ごとに 昔 を 思い出します;;quand j'écoute cette chanson je me souviens du passé;;0",
+"彼|かれ に 会う|あう たびに 緊張|きんちょう します;;chaque fois que je le vois je suis nerveux;;会った|あった ごとに が を;;rencontre quand toujours stressé;;彼 に 会う ごとに 緊張 します;;quand je le vois je suis nerveux;;0",
+"旅行|りょこう の たびに お土産|おみやげ を 買います|かいます;;à chaque voyage j'achète des souvenirs;;ごとに が 前|まえ に;;cadeau quand mes toujours;;;;;;0",
+"雨|あめ が 降る|ふる たびに 髪|かみ が 広がります|ひろがります;;chaque fois qu'il pleut mes cheveux gonflent;;降った|ふった ごとに が を;;pleuvait coiffure quand ton;;;;;;0",
+"引っ越し|ひっこし の たびに 荷物|にもつ が 増えます|ふえます;;à chaque déménagement mes bagages augmentent;;ごとに が 時|とき を;;déménager quand ton réduisent;;;;;;0",
+"日本|にほん に 来る|くる たびに 新しい|あたらしい 発見|はっけん が あります;;chaque fois que je viens au Japon il y a de nouvelles découvertes;;来た|きた ごとに が を;;vais quand ma anciennes;;;;quand je viens au Japon il y a de nouvelles découvertes;;0"]],
+["n3l","～させる (forme causative)","La <b>forme causative</b> exprime qu’on fait faire ou qu’on laisse faire quelque chose à quelqu’un. Verbes en る : 食べる → <b>食べさせる</b> ; verbes en う : 行く → <b>行かせる</b> ; する → <b>させる</b> ; 来る → <b>来させる</b>. La personne qui agit se marque par <b>に</b> (ou par <b>を</b> avec un verbe intransitif). Exemple : 母は子どもに野菜を食べさせます。 = La mère fait manger des légumes à son enfant.",[
+"母|はは は 子ども|こども に 野菜|やさい を 食べさせます|たべさせます;;ma mère fait manger des légumes à son enfant;;食べます|たべます が で 食べさせられます|たべさせられます;;père sa un enfants;;;;;;0",
+"先生|せんせい は 学生|がくせい に 作文|さくぶん を 書かせました|かかせました;;le professeur a fait écrire une rédaction aux étudiants;;書きました|かきました が で 書かれました|かかれました;;lire élève ton nos;;;;;;0",
+"部長|ぶちょう は 私|わたし に 残業|ざんぎょう を させました;;le chef m'a fait faire des heures supplémentaires;;しました が で されました;;obligé ton laissé nos;;;;;;0",
+"私|わたし は 子ども|こども を 公園|こうえん で 遊ばせました|あそばせました;;j'ai laissé l'enfant jouer au parc;;遊びました|あそびました が に 遊ばれました|あそばれました;;fait mon enfants dans;;;;j'ai fait jouer l'enfant au parc;;0",
+"彼|かれ は いつも 私|わたし を 笑わせます|わらわせます;;il me fait toujours rire;;笑います|わらいます が に 笑われます|わらわれます;;sourire elle ton souvent;;;;;;0",
+"友だち|ともだち を 駅|えき で 待たせて|またせて しまいました;;j'ai fait attendre mon ami à la gare;;待って|まって に が 待たれて|またれて;;laissé amie ma devant;;;;;;0"]]
+);
 const GR={};for(const l in GD)GR[l]=GD[l].map(p=>({id:p[0],lv:l,n:p[1],e:p[2],s:p[3].map(gps)}));
 const GBY={};Object.values(GR).forEach(a=>a.forEach(p=>GBY[p.id]=p));
 const gseen=l=>(GR[l]||[]).filter(p=>S.gs&&S.gs[p.id]).length;
